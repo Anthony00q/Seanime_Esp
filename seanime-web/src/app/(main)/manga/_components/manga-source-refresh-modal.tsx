@@ -95,6 +95,7 @@ export function MangaSourceRefreshModal({ open, onOpenChange, job, returnFocusRe
             onOpenChange={onOpenChange}
             title={t("manga.refreshSources")}
             contentClass="max-w-xl"
+            footerClass="gap-2 sm:flex-wrap sm:space-x-0"
             onCloseAutoFocus={event => {
                 event.preventDefault()
                 returnFocusRef.current?.focus()
