@@ -13,9 +13,9 @@
       "start": "Iniciar atualização",
       "stop": "Parar atualização",
       "stopping": "Parando...",
-      "findAlternatives": "Encontrar alternativas",
-      "retryFailed": "Tentar novamente as falhas",
-      "runAgain": "Executar novamente",
+      "findAlternatives": "Buscar alternativas",
+      "retryFailed": "Reprocessar falhas",
+      "runAgain": "Nova atualização",
       "stoppingAfterRequest": "Parando após a solicitação atual",
       "refreshingSelected": "Atualizando fontes selecionadas",
       "searchingInstalled": "Buscando fontes instaladas",
@@ -66,7 +66,7 @@
     "doublePageModeNotSupported": "O modo de página dupla não é suportado em telas pequenas",
     "couldNotGetPageDimensions": "Não foi possível obter as dimensões da página",
     "readingModes": {
-      "longStrip": "Página longa (Webtoon)",
+      "longStrip": "Rolagem vertical",
       "singlePage": "Página única",
       "doublePage": "Página dupla"
     },

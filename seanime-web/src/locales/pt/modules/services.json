@@ -97,7 +97,7 @@
     "localStorageSize": "Tamanho do armazenamento local: ",
     "localChangesNotSynced": "Há alterações locais não sincronizadas",
     "autoRefreshPaused": "A atualização automática está pausada",
-    "uploadLocalChanges": "Fazer upload das alterações locais",
+    "uploadLocalChanges": "Enviar alterações locais",
     "deleteLocalChanges": "Excluir alterações locais",
     "noTrackedMedia": "Nenhuma mídia rastreada",
     "savedAnime": "Animes salvos",
