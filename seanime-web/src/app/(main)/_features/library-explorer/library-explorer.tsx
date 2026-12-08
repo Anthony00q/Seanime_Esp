@@ -1195,7 +1195,7 @@ const VirtualizedTreeNode = memo(({
                                         className="hidden 2xl:inline-flex items-center text-[11px] font-medium text-gray-300 bg-gray-900 border border-gray-800 px-1.5 py-0.5 rounded-md flex-shrink max-w-[150px] leading-none select-none ml-1.5 overflow-hidden"
                                     >
                                         <span className="truncate">
-                                            {!isUnknownMedia ? media?.title?.userPreferred : "Unknown anime"}
+                                            {!isUnknownMedia ? media?.title?.userPreferred : t("libraryExplorer.unknownAnime")}
                                         </span>
                                     </span>
                                 )}

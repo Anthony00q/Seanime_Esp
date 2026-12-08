@@ -270,6 +270,10 @@
     "globalDownloadSpeed": "Global download speed",
     "globalUploadSpeed": "Global upload speed",
     "filterPlaceholder": "Filter torrents",
+    "filters": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
     "seedsPeers": "Seeds / Peers",
     "speed": "Speed",
     "eta": "ETA",
@@ -285,12 +289,29 @@
     "newSavePath": "New save path",
     "selectTorrent": "Select a torrent to inspect files, trackers, and peers.",
     "sequential": "Sequential",
+    "enableSequential": "Enable sequential mode",
+    "disableSequential": "Disable sequential mode",
+    "removeTorrents": "{count, plural, =0 {Remove torrent} one {Remove torrent} other {Remove # torrents}}",
+    "removeTorrentsDescription": "Downloaded files will also be removed. This action cannot be undone.",
     "progress": "Progress",
     "downloaded": "Downloaded",
     "uploaded": "Uploaded",
     "queuePosition": "Queue position",
     "file": "File",
     "priority": "Priority",
+    "filePriority": {
+      "normal": "Normal",
+      "high": "High"
+    },
+    "status": {
+      "seeding": "Seeding",
+      "paused": "Paused",
+      "other": "Other",
+      "stopped": "Stopped",
+      "queued": "Queued",
+      "error": "Error",
+      "forced": "Forced"
+    },
     "address": "Address",
     "client": "Client",
     "waitingForMetadata": "Waiting for torrent metadata.",

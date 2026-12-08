@@ -206,6 +206,7 @@
     "skipOpening": "Skip Opening",
     "skipEnding": "Skip Ending",
     "chapters": {
+      "seekToEnd": "Seek to the end of chapter {number, number}",
       "intro": "Intro",
       "outro": "Outro",
       "chapter": "Chapter",

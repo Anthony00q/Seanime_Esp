@@ -1,6 +1,7 @@
 import { useNakamaSendChatMessage } from "@/api/hooks/nakama.hooks"
 import { useWebsocketMessageListener } from "@/app/(main)/_hooks/handle-websockets"
 import { createTranslator } from "@/locales"
+import { getDateFnsLocale } from "@/locales/date-locale"
 import { IconButton } from "@/components/ui/button"
 import { cn } from "@/components/ui/core/styling"
 import { TextInput } from "@/components/ui/text-input"
@@ -255,10 +256,14 @@ function ChatContent(props: {
                                             "text-white",
                                         )}
                                     >
-                                        {isOwnMessage ? "Me" : msg.username}{isHostMessage(msg) && " (Host)"}:{" "}
+                                        {t("nakama.chatSpeaker", {
+                                            speaker: isOwnMessage ? t("nakama.chatSelf") : msg.username,
+                                            isHost: isHostMessage(msg),
+                                            host: t("seaCommand.hostLabel"),
+                                        })}
                                     </span>
                                     <span className="text-xs text-[--muted]">
-                                        {new Date(msg.timestamp).toLocaleTimeString([], {
+                                        {new Date(msg.timestamp).toLocaleTimeString(getDateFnsLocale().code, {
                                             hour: "2-digit",
                                             minute: "2-digit",
                                         })}

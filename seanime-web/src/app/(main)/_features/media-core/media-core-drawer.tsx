@@ -1,5 +1,6 @@
 import { CloseButton } from "@/components/ui/button"
 import { cn, ComponentAnatomy, defineStyleAnatomy } from "@/components/ui/core/styling"
+import { createTranslator } from "@/locales"
 import { __isDesktop__ } from "@/types/constants"
 import type * as DialogPrimitive from "@radix-ui/react-dialog"
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden"
@@ -7,6 +8,8 @@ import { cva, VariantProps } from "class-variance-authority"
 import * as React from "react"
 import { RemoveScrollBar } from "react-remove-scroll-bar"
 import { Drawer as VaulPrimitive } from "vaul"
+
+const t = createTranslator()
 
 /* -------------------------------------------------------------------------------------------------
  * Anatomy
@@ -511,13 +514,14 @@ export function MediaCoreDrawer(props: DrawerProps) {
                     onInteractOutside={onInteractOutside}
                     tabIndex={-1}
                 >
-                    {!title && !description ? (
+                    {!title && (
                         <VisuallyHidden>
-                            <VaulPrimitive.Title>Drawer</VaulPrimitive.Title>
+                            <VaulPrimitive.Title>{t("common.labels.drawer")}</VaulPrimitive.Title>
                         </VisuallyHidden>
-                    ) : (
+                    )}
+                    {(title || description) && (
                         <div className={cn(DrawerAnatomy.header(), headerClass)}>
-                            <VaulPrimitive.Title
+                            {title && <VaulPrimitive.Title
                                 className={cn(
                                     DrawerAnatomy.title(),
                                     __isDesktop__ && "relative",
@@ -525,7 +529,7 @@ export function MediaCoreDrawer(props: DrawerProps) {
                                 )}
                             >
                                 {title}
-                            </VaulPrimitive.Title>
+                            </VaulPrimitive.Title>}
                             {description && (
                                 <VaulPrimitive.Description className={cn(DrawerAnatomy.description(), descriptionClass)}>
                                     {description}

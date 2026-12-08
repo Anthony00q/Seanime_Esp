@@ -147,6 +147,8 @@
     "fullScreenshot": "Captura de tela inteira",
     "recorderTitle": "Gravador de problemas",
     "cancelRecording": "Cancelar gravação",
+    "stopAndSaveRecording": "Parar e salvar",
+    "savingRecording": "Salvando...",
     "attachScreenshot": "Anexar captura de tela",
     "requestBody": "Corpo da requisição",
     "addNote": "Adicionar nota",

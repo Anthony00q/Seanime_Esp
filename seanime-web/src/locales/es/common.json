@@ -37,6 +37,8 @@
       "name": "Nombre",
       "type": "Tipo",
       "status": "Estado",
+      "dialog": "Cuadro de diálogo",
+      "drawer": "Panel",
       "loading": "Cargando...",
       "search": "Buscar",
       "settings": "Ajustes",

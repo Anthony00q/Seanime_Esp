@@ -37,6 +37,8 @@
       "name": "Name",
       "type": "Type",
       "status": "Status",
+      "dialog": "Dialog",
+      "drawer": "Drawer",
       "loading": "Loading...",
       "search": "Search",
       "settings": "Settings",

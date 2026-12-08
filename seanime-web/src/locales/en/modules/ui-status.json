@@ -147,6 +147,8 @@
     "fullScreenshot": "Full screenshot",
     "recorderTitle": "Issue Recorder",
     "cancelRecording": "Cancel recording",
+    "stopAndSaveRecording": "Stop & Save",
+    "savingRecording": "Saving...",
     "attachScreenshot": "Attach screenshot",
     "requestBody": "Request Body",
     "addNote": "Add note",
