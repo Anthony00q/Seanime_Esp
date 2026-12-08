@@ -206,6 +206,7 @@
     "skipOpening": "Pular Abertura",
     "skipEnding": "Pular Encerramento",
     "chapters": {
+      "seekToEnd": "Ir para o fim do capítulo {number, number}",
       "intro": "Intro",
       "outro": "Outro",
       "chapter": "Capítulo",

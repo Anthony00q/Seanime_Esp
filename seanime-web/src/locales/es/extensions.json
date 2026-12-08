@@ -108,6 +108,8 @@
     "userConfig": {
       "preferences": "Preferencias",
       "editPreferencesDesc": "Puedes editar las preferencias de esta extensión aquí.",
+      "defaultValue": "Por defecto: {value}",
+      "defaultUnavailable": "No disponible",
       "fillRequiredConfig": "Completa las opciones de configuración requeridas."
     },
     "card": {
@@ -140,7 +142,8 @@
       "failedToLoad": "Seanime no pudo cargar esta extensión. Si no estás seguro de lo que significa, contacta con el autor.",
       "manifestError": "Error de manifiesto",
       "incompatibleVersion": "Incompatible con esta versión de Seanime",
-      "invalidCode": "Código inválido o incompatible"
+      "invalidCode": "Código inválido o incompatible",
+      "invalidId": "ID no válido"
     },
     "permissionTranslations": {
       "noPermissions": "No se requieren permisos.",

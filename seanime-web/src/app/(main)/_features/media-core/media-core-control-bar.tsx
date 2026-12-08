@@ -793,6 +793,7 @@ function MediaCoreTimeRangeSegment(props: {
     onMarkerClick?: (time: number) => void
 }) {
     const { idx, chapter, progressPercentage, bufferedPercentage, showMarker, duration, seekingTargetProgress, highlighted, onMarkerClick } = props
+    const t = createTranslator()
     const focused = !!seekingTargetProgress && chapter.percentageOffset <= seekingTargetProgress && chapter.percentageOffset + chapter.width >= seekingTargetProgress
 
     function getChapterBarPosition(chapter: any, percentage: number) {
@@ -870,7 +871,7 @@ function MediaCoreTimeRangeSegment(props: {
                     style={{
                         right: `-${CHAPTER_GAP / 2}px`,
                     }}
-                    aria-label={`Seek to end of chapter ${idx + 1}`}
+                    aria-label={t("videoPlayer.chapters.seekToEnd", { number: idx + 1 })}
                     tabIndex={-1}
                 >
                     <FaDiamond className="size-2.5 text-white/20 hover:text-white/100 transition-colors duration-100" />

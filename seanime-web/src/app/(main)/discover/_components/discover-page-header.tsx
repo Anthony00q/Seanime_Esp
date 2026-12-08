@@ -104,7 +104,7 @@ function HeaderCarouselDots({ className }: HeaderCarouselDotsProps) {
                         setCurrentIndex(index)
                         setClickedCarouselDot(n => n + 1)
                     }}
-                    aria-label={`Go to slide ${index + 1}`}
+                    aria-label={t("discover.goToSlide", { number: index + 1 })}
                 />
             ))}
         </div>

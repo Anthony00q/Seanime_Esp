@@ -117,7 +117,7 @@ function Content({ extension, userConfigError }: { extension: Extension_Extensio
                                 draft[field.name] = v
                                 return
                             })}
-                            help={!!field.default ? `Default: ${field.default}` : undefined}
+                            help={field.default ? t("extensions.userConfig.defaultValue", { value: field.default }) : undefined}
                         />
                     )
                 }
@@ -131,7 +131,7 @@ function Content({ extension, userConfigError }: { extension: Extension_Extensio
                                 draft[field.name] = v ? "true" : "false"
                                 return
                             })}
-                            help={!!field.default ? `Default: ${field.default}` : undefined}
+                            help={field.default ? t("extensions.userConfig.defaultValue", { value: field.default }) : undefined}
                         />
                     )
                 }
@@ -146,7 +146,9 @@ function Content({ extension, userConfigError }: { extension: Extension_Extensio
                                 return
                             })}
                             options={field.options}
-                            help={!!field.default ? `Default: ${field.options.find(n => n.value === field.default)?.label ?? "N/A"}` : undefined}
+                            help={field.default ? t("extensions.userConfig.defaultValue", {
+                                value: field.options.find(n => n.value === field.default)?.label ?? t("extensions.userConfig.defaultUnavailable"),
+                            }) : undefined}
                         />
                     )
                 }

@@ -31,6 +31,7 @@ export interface MessageParams {
     "customSources.titleWithProvider": { "name": string | number }
     "discover.episodeAiringAt": { "time": string | number }
     "discover.episodeReleased": { "count": number }
+    "discover.goToSlide": { "number": number }
     "discover.totalEpisodes": { "count": number }
     "electron.downloadingProgress": { "progress": string | number }
     "electron.failedToInstallUpdate": { "error": string | number }
@@ -67,6 +68,7 @@ export interface MessageParams {
     "extensions.toast.extensionSuccessfullyUpdated": { "name": string | number }
     "extensions.toast.extensionsFromRepoInstalled": { "count": string | number }
     "extensions.toast.skippedUnsafeFlags": { "extensionID": string | number }
+    "extensions.userConfig.defaultValue": { "value": string | number }
     "home.screen.invalidItem": { "schemaName": string | number }
     "home.settings.configure.enterValue": { "label": string | number }
     "home.settings.configure.selectValue": { "label": string | number }
@@ -120,6 +122,7 @@ export interface MessageParams {
     "manga.sourceRefresh.summary.found": { "count": number }
     "manga.sourceRefresh.summary.notFound": { "count": number }
     "manga.sourceRefresh.summary.refreshed": { "count": number }
+    "nakama.chatSpeaker": { "host": string | number; "isHost": string | boolean; "speaker": string | number }
     "nakama.toast.castError": { "error": string | number }
     "nakama.toast.errorInitializingLibass": { "error": string | number }
     "nakama.toast.failedToCleanup": { "error": string | number }
@@ -169,6 +172,7 @@ export interface MessageParams {
     "toast.subtitles.conversionFailed": { "error": string | number }
     "toast.subtitles.uploadFailed": { "error": string | number }
     "toast.watchParty.playFailedGeneric": { "error": string | number }
+    "torrentClient.removeTorrents": { "count": number }
     "torrentPagination.count": { "count": number }
     "torrentPagination.showingRange": { "count": string | number; "end": string | number; "start": string | number }
     "unknownMedia.addAllToCollection": { "hasCustomSources": string | boolean }
@@ -176,6 +180,7 @@ export interface MessageParams {
     "unknownMedia.description": { "count": number; "hasCustomSources": string | boolean }
     "videoPlayer.anime4KRecommendedFor": { "gpu": string | number; "resolution": string | number }
     "videoPlayer.cast.castingTo": { "device": string | number }
+    "videoPlayer.chapters.seekToEnd": { "number": number }
     "videoPlayer.episodePillTitle": { "number": string | number }
     "videoPlayer.loadingState.awaitingStream": { "percent": string | number }
     "videoPlayer.loadingState.errorLoadingStream": { "error": string | number }

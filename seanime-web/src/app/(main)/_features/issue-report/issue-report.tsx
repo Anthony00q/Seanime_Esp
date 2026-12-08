@@ -853,7 +853,7 @@ export function IssueReport() {
                                     transition-colors text-sm font-medium text-white flex-1 justify-center disabled:opacity-60 disabled:cursor-not-allowed"
                             >
                                 <PiStopCircleFill className="text-lg" />
-                                {isPending || isDownloadingReport ? "Saving..." : "Stop & Save"}
+                                {isPending || isDownloadingReport ? t("issueReport.savingRecording") : t("issueReport.stopAndSaveRecording")}
                             </button>
                             <Tooltip
                                 trigger={<IconButton

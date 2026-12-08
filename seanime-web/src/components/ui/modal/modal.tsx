@@ -1,3 +1,4 @@
+import { createTranslator } from "@/locales"
 import { __isDesktop__ } from "@/types/constants"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden"
@@ -5,6 +6,8 @@ import { cva } from "class-variance-authority"
 import * as React from "react"
 import { CloseButton } from "../button"
 import { cn, ComponentAnatomy, defineStyleAnatomy } from "../core/styling"
+
+const t = createTranslator()
 
 /* -------------------------------------------------------------------------------------------------
  * Anatomy
@@ -142,15 +145,16 @@ export function Modal(props: ModalProps) {
                         onPointerDownCapture={onPointerDownCapture}
                         onInteractOutside={onInteractOutside}
                     >
-                        {!title && !description ? (
+                        {!title && (
                             <VisuallyHidden>
-                                <DialogPrimitive.Title>Dialog</DialogPrimitive.Title>
+                                <DialogPrimitive.Title>{t("common.labels.dialog")}</DialogPrimitive.Title>
                             </VisuallyHidden>
-                        ) : (
+                        )}
+                        {(title || description) && (
                             <div className={cn(ModalAnatomy.header(), headerClass)}>
-                                <DialogPrimitive.Title className={cn(ModalAnatomy.title(), titleClass)}>
+                                {title && <DialogPrimitive.Title className={cn(ModalAnatomy.title(), titleClass)}>
                                     {title}
-                                </DialogPrimitive.Title>
+                                </DialogPrimitive.Title>}
                                 {description && (
                                     <DialogPrimitive.Description className={cn(ModalAnatomy.description(), descriptionClass)}>
                                         {description}

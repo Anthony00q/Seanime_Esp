@@ -22,7 +22,7 @@ import { Popover } from "@/components/ui/popover"
 import { Select } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { StaticTabs, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { createTranslator } from "@/locales"
+import { createTranslator, type TranslationKeyWithoutParams } from "@/locales"
 import { getDateFnsLocale } from "@/locales/date-locale"
 import { TextInput } from "@/components/ui/text-input"
 import { Tooltip } from "@/components/ui/tooltip"
@@ -49,6 +49,18 @@ import {
 const t = createTranslator()
 
 type StatusFilter = "all" | "downloading" | "seeding" | "paused" | "active" | "inactive"
+
+const statusLabels = {
+    downloading: "torrentList.downloading",
+    seeding: "torrentClient.status.seeding",
+    paused: "torrentClient.status.paused",
+    other: "torrentClient.status.other",
+    stopped: "torrentClient.status.stopped",
+    queued: "torrentClient.status.queued",
+    error: "torrentClient.status.error",
+} satisfies Record<TorrentClient_TorrentStatus, TranslationKeyWithoutParams>
+
+const filePriorityLabels = ["common.buttons.skip", "torrentClient.filePriority.normal", "torrentClient.filePriority.high"] as const
 
 const getBadgeClass = (value: StatusFilter, isSelected: boolean, count: number) => {
     if (isSelected) {
@@ -169,13 +181,13 @@ function getVisiblePages(currentPage: number, totalPages: number) {
     return pages
 }
 
-const filters: Array<{ value: StatusFilter, label: string, iconType: React.ElementType }> = [
-    { value: "all", label: "All", iconType: LuFolder },
-    { value: "downloading", label: "Downloading", iconType: LuDownload },
-    { value: "seeding", label: "Seeding", iconType: LuUpload },
-    { value: "paused", label: "Paused", iconType: LuPause },
-    { value: "active", label: "Active", iconType: LuPlay },
-    { value: "inactive", label: "Inactive", iconType: LuCircleStop },
+const filters: Array<{ value: StatusFilter, label: TranslationKeyWithoutParams, iconType: React.ElementType }> = [
+    { value: "all", label: "common.labels.all", iconType: LuFolder },
+    { value: "downloading", label: statusLabels.downloading, iconType: LuDownload },
+    { value: "seeding", label: statusLabels.seeding, iconType: LuUpload },
+    { value: "paused", label: statusLabels.paused, iconType: LuPause },
+    { value: "active", label: "torrentClient.filters.active", iconType: LuPlay },
+    { value: "inactive", label: "torrentClient.filters.inactive", iconType: LuCircleStop },
 ]
 
 export default function Page() {
@@ -300,8 +312,8 @@ function Dashboard() {
     }, [perform, selectedTorrents])
 
     const removeDialog = useConfirmationDialog({
-        title: selected.size > 1 ? `Remove ${selected.size} torrents` : "Remove torrent",
-        description: "Downloaded files will also be removed. This action cannot be undone.",
+        title: t("torrentClient.removeTorrents", { count: selected.size }),
+        description: t("torrentClient.removeTorrentsDescription"),
         actionIntent: "alert",
         onConfirm: () => performSelected("remove"),
     })
@@ -340,7 +352,7 @@ function Dashboard() {
                     items={filters.map(item => {
                         const count = torrents.filter(torrent => matchesFilter(torrent.status, item.value)).length
                         return {
-                            name: item.label,
+                            name: t(item.label),
                             isCurrent: filter === item.value,
                             onClick: () => setFilter(item.value),
                             iconType: item.iconType,
@@ -639,7 +651,7 @@ function Dashboard() {
                                                 disabled={torrent.progress === 1 || torrent.status === "seeding" || action.isPending}
                                                 onClick={() => perform({ hash: torrent.hash, action: "set-sequential", value: !torrent.sequential })}
                                             >
-                                                <LuSettings2 /> {torrent.sequential ? "Disable sequential mode" : "Enable sequential mode"}
+                                                 <LuSettings2 /> {t(torrent.sequential ? "torrentClient.disableSequential" : "torrentClient.enableSequential")}
                                             </ContextMenuItem>
                                             <ContextMenuSeparator />
                                             <ContextMenuItem
@@ -940,7 +952,7 @@ function Inspector(props: {
             <TabsContent value="general" className="p-4">
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm md:grid-cols-4">
                     <Metric label={t("torrentClient.progress")} value={`${(torrent.progress * 100).toFixed(1)}%`} />
-                    <Metric label={t("common.labels.status")} value={torrent.status} />
+                    <Metric label={t("common.labels.status")} value={t(statusLabels[torrent.status] ?? "common.messages.unknown")} disableCapitalize />
                     <Metric label={t("torrentClient.downloaded")} value={formatBytes(details?.torrent?.downloaded ?? 0)} />
                     <Metric label={t("torrentClient.uploaded")} value={formatBytes(details?.torrent?.uploaded ?? 0)} />
                     <Metric label={t("torrentClient.savePath")} value={torrent.contentPath} wide disableCapitalize />
@@ -959,7 +971,7 @@ function Inspector(props: {
                         <TableCell className="text-right whitespace-nowrap tabular-nums">{formatBytes(file.length)}</TableCell>
                         <TableCell>
                             <div className="flex gap-1">
-                                {[0, 1, 2].map(priority => (
+                                {filePriorityLabels.map((label, priority) => (
                                     <Button
                                         key={priority}
                                         size="xs"
@@ -967,7 +979,7 @@ function Inspector(props: {
                                         disabled={file.progress === 1 || isPending}
                                         onClick={() => perform({ hash: torrent.hash, action: "set-file-priority", index: file.index, priority })}
                                     >
-                                        {["Skip", "Normal", "High"][priority]}
+                                        {t(label)}
                                     </Button>
                                 ))}
                             </div>
@@ -1008,7 +1020,10 @@ function Inspector(props: {
             <TabsContent value="peers" className="p-0">
                 <Table><TableHeader><TableRow><TableHead>{t("torrentClient.address")}</TableHead><TableHead>{t("torrentClient.client")}</TableHead></TableRow></TableHeader><TableBody>{details?.peers?.map(
                     (peer, index) =>
-                        <TableRow key={`${peer.address}-${index}`}><TableCell>{peer.address || "Unknown"}</TableCell><TableCell>{peer.client || "Unknown"}</TableCell></TableRow>)}</TableBody></Table>
+                        <TableRow key={`${peer.address}-${index}`}>
+                            <TableCell>{peer.address || t("common.messages.unknown")}</TableCell>
+                            <TableCell>{peer.client || t("common.messages.unknown")}</TableCell>
+                        </TableRow>)}</TableBody></Table>
                 {!details?.peers?.length && <div className="p-8 text-center text-[--muted]">{t("torrentClient.noPeers")}</div>}
             </TabsContent>
         </Tabs>
@@ -1025,14 +1040,14 @@ function Metric({ label, value, wide, disableCapitalize }: { label: string, valu
 function Status({ status, forceStart }: { status: TorrentClient_TorrentStatus, forceStart: boolean }) {
     return <span
         className={cn(
-            "inline-flex items-center rounded-full px-2 py-1 text-xs capitalize",
+            "inline-flex items-center rounded-full px-2 py-1 text-xs",
             status === "downloading" && "bg-green-500/15 text-green-300",
             status === "seeding" && "bg-blue-500/15 text-blue-300",
             status === "paused" && "bg-gray-500/20 text-gray-300",
             status === "queued" && "bg-orange-500/15 text-orange-200",
             status === "error" && "bg-red-500/15 text-red-300",
         )}
-    >{forceStart ? "Forced" : status}</span>
+    >{t(forceStart ? "torrentClient.status.forced" : statusLabels[status] ?? "common.messages.unknown")}</span>
 }
 
 function matchesFilter(status: TorrentClient_TorrentStatus, filter: StatusFilter) {

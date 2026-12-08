@@ -108,6 +108,8 @@
     "userConfig": {
       "preferences": "Preferências",
       "editPreferencesDesc": "Você pode editar as preferências desta extensão aqui.",
+      "defaultValue": "Padrão: {value}",
+      "defaultUnavailable": "Indisponível",
       "fillRequiredConfig": "Preencha as opções de configuração obrigatórias."
     },
     "card": {
@@ -140,7 +142,8 @@
       "failedToLoad": "O Seanime não conseguiu carregar esta extensão. Se você não tem certeza do que isso significa, contate o autor.",
       "manifestError": "Erro de manifesto",
       "incompatibleVersion": "Incompatível com esta versão do Seanime",
-      "invalidCode": "Código inválido ou incompatível"
+      "invalidCode": "Código inválido ou incompatível",
+      "invalidId": "ID inválido"
     },
     "permissionTranslations": {
       "noPermissions": "Nenhuma permissão solicitada.",

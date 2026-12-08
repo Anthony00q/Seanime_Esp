@@ -200,7 +200,7 @@ export function InvalidExtensionCard(props: InvalidExtensionCardProps) {
                             {extension.extension?.name ?? t("common.messages.unknown")}
                         </p>
                         <p className="text-[--muted] text-sm line-clamp-1 italic">
-                            {extension.extension?.id ?? "Invalid ID"}
+                            {extension.extension?.id ?? t("extensions.card.invalidId")}
                         </p>
                     </div>
                 </div>
@@ -419,7 +419,7 @@ export function UnauthorizedExtensionPluginCard(props: UnauthorizedExtensionPlug
                             {extension.extension?.name ?? t("common.messages.unknown")}
                         </p>
                         <p className="text-[--muted] text-xs line-clamp-1 italic">
-                            {extension.extension?.id ?? "Invalid ID"}
+                            {extension.extension?.id ?? t("extensions.card.invalidId")}
                         </p>
                     </div>
                 </div>
