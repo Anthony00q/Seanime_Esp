@@ -139,19 +139,18 @@ import itSettingsLocale from "./it/settings/locale.json"
 
 // ---------------------------------------------------------------------------
 
-function flattenMessages(nestedMessages: Record<string, any>, prefix = "", acc: Record<string, string> = {}): Record<string, string> {
-    for (const key in nestedMessages) {
-        if (Object.prototype.hasOwnProperty.call(nestedMessages, key)) {
-            const value = nestedMessages[key];
-            const prefixedKey = prefix ? `${prefix}.${key}` : key;
-            if (typeof value === "string") {
-                acc[prefixedKey] = value;
-            } else if (value !== null && typeof value === "object" && !Array.isArray(value)) {
-                flattenMessages(value, prefixedKey, acc);
+function flattenMessages(nestedMessages: Record<string, unknown>, prefix: string, result: Record<string, string>): void {
+    for (const [key, value] of Object.entries(nestedMessages)) {
+        const fullKey = prefix ? `${prefix}.${key}` : key;
+        if (typeof value === "string") {
+            if (Object.hasOwn(result, fullKey)) {
+                throw new Error(`[i18n] 💥 COLISIÓN DETECTADA: La key "${fullKey}" se repite al aplanar los catálogos.`);
             }
+            result[fullKey] = value;
+        } else if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+            flattenMessages(value as Record<string, unknown>, fullKey, result);
         }
     }
-    return acc;
 }
 
 const enModules = [
@@ -232,16 +231,10 @@ type _VerifyLanguages = AssertParity<{
     [L in keyof typeof languageModules]: CheckParity<Paths<UnionToIntersection<(typeof languageModules)[L][number]>>>
 }[keyof typeof languageModules]>;
 
-function flattenAndMerge(...modules: readonly Record<string, any>[]) {
+function flattenAndMerge(...modules: readonly Record<string, unknown>[]) {
     const result: Record<string, string> = Object.create(null);
     for (const mod of modules) {
-        const flat = flattenMessages(mod);
-        for (const key in flat) {
-            if (key in result) {
-                throw new Error(`[i18n] 💥 COLISIÓN DETECTADA: La key "${key}" está duplicada en múltiples archivos JSON. El sistema i18n abortará para proteger la integridad estructural.`);
-            }
-            result[key] = flat[key];
-        }
+        flattenMessages(mod, "", result);
     }
     return result;
 }

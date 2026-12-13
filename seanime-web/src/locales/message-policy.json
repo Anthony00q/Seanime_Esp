@@ -12,5 +12,17 @@
     "settings.mediaPlayer.customSchemePlaceholder",
     "nakama.nakamaServerURLPlaceholder",
     "changelogTour.3_8_0.externalPlayerLink.content"
-  ]
+  ],
+  "protectedTokens": {
+    "libraryExplorerSuper.anidbSearchPlaceholder": ["anidb>=1;anidb=S1;anidb!=C2;type=special"],
+    "libraryExplorerSuper.episodeSearchPlaceholder": [">=1;<=12;!=5;type=main|special;!type=nc"],
+    "libraryExplorerSuper.typeSearchPlaceholder": [">=1;<12;=5;type=main;!type=special"],
+    "libraryExplorerSuper.episodeReplacePlaceholder": ["increment=1", "decrement=1", "start=1"],
+    "libraryExplorerSuper.searchHelpEpisode": [">=, <=, >, <, =, !=, !", "type=main|special|nc", "!type=special"],
+    "libraryExplorerSuper.searchHelpType": [">=, <=, >, <, =, !=, !", "type=main", "!type=special"],
+    "settings.mediaPlayer.mpvArgsPlaceholder": ["--no-config", "--mute=yes"],
+    "settings.mediaPlayer.iinaArgsPlaceholder": ["--mpv-mute=yes"],
+    "settings.mediaPlayer.mpvPathWinPlaceholder": ["C:/Program Files/mpv/mpv.exe"],
+    "settings.mediaPlayer.mpvPathMacPlaceholder": ["/Applications/mpv.app/Contents/MacOS/mpv"]
+  }
 }
