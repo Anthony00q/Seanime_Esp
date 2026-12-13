@@ -17,6 +17,8 @@ describe.each([
     { locale: "en", month: "May", day: "Friday", code: "en-US", off: "Off", boost: "Volume Boost", episode: "Episode 7", more: "Episode 7 & 2 more", special: "Special 2 - Title", limit: "You cannot add more than 200 episodes to a playlist" },
     { locale: "es", month: "Mayo", day: "Viernes", code: "es", off: "Desactivado", boost: "Amplificación de volumen", episode: "Episodio 7", more: "Episodio 7 y 2 más", special: "Especial 2 - Title", limit: "No puedes añadir más de 200 episodios a una lista de reproducción" },
     { locale: "pt", month: "Maio", day: "Sexta-feira", code: "pt-BR", off: "Desligado", boost: "Amplificação de volume", episode: "Episódio 7", more: "Episódio 7 e mais 2", special: "Especial 2 - Title", limit: "Você não pode adicionar mais de 200 episódios a uma playlist" },
+    { locale: "fr", month: "Mai", day: "Vendredi", code: "fr", off: "Désactivé", boost: "Amplification du volume", episode: "Épisode 7", more: "Épisode 7 et 2 de plus", special: "Épisode spécial 2 - Title", limit: "Vous ne pouvez pas ajouter plus de 200 épisodes à une playlist" },
+    { locale: "it", month: "Maggio", day: "Venerdì", code: "it", off: "Disattivato", boost: "Amplificazione del volume", episode: "Episodio 7", more: "Episodio 7 e altri 2", special: "Speciale 2 - Title", limit: "Non puoi aggiungere più di 200 episodi a una playlist" },
 ] as const)("fork playback/date integration ($locale)", ({ locale, month, day, code, off, boost, episode, more, special, limit }) => {
     it("formats actual month/day names with the configured locale and capitalization", () => {
         setCurrentLocale(locale)
@@ -40,7 +42,8 @@ describe.each([
         setCurrentLocale(locale)
         expect(formatVolumeBoost(1)).toBe(off)
         expect(formatVolumeBoost(3)).toBe("300%")
-        expect(createTranslator()("videoPlayer.settingsMenu.volumeBoostFeedback", { value: off })).toBe(`${boost}: ${off}`)
+        const separator = locale === "fr" ? " : " : ": "
+        expect(createTranslator()("videoPlayer.settingsMenu.volumeBoostFeedback", { value: off })).toBe(`${boost}${separator}${off}`)
         expect(VOLUME_BOOST_OPTIONS[0]).toEqual({ label: "Off", value: 1 })
     })
     it("interpolates the numeric playlist limit", () => {

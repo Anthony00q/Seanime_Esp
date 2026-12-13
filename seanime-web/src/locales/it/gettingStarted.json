@@ -1,0 +1,113 @@
+{
+    "gettingStarted": {
+        "steps": {
+            "library": {
+                "title": "Biblioteca locale",
+                "description": "Scegli la cartella libreria anime"
+            },
+            "player": {
+                "title": "Lettore",
+                "description": "Configurare il lettore video"
+            },
+            "torrents": {
+                "title": "Download",
+                "description": "Configura download"
+            },
+            "debrid": {
+                "title": "Servizio Debrid",
+                "description": "Streaming premium opzionale"
+            },
+            "features": {
+                "title": "Caratteristiche",
+                "description": "Abilita funzioni aggiuntive"
+            }
+        },
+        "note": "Queste impostazioni possono essere modificate più tardi",
+        "library": {
+            "title": "Libreria anime",
+            "description": "Scegli la cartella in cui vengono memorizzati i file anime, dove Seanime esegue la scansione della tua collezione.",
+            "addFolder": "Aggiungi cartella",
+            "removeFolder": "Rimuovi cartella",
+            "noFolders": "Ancora nessuna cartella.",
+            "selectFolder": "Selezionare una cartella",
+            "path": "Sentiero della Biblioteca Anime",
+            "pathHelp": "Selezionare la cartella principale contenente la vostra collezione anime. È possibile aggiungere più cartelle in seguito."
+        },
+        "player": {
+            "title": "Lettore video",
+            "description": "Configurare il lettore multimediale esterno preferito per guardare anime e tracciamento automatico del progresso.",
+            "desktopPlayer": "Lettore desktop",
+            "webPlayer": "Player web",
+            "externalPlayer": "Lettore esterno",
+            "playerPath": "Percorso dell’eseguibile del lettore",
+            "playerPathHelp": "ad es. C:/Program Files/mpv/mpv.exe",
+            "playerArgs": "Argomenti del lettore",
+            "playerArgsHelp": "Argomenti aggiuntivi da passare al lettore",
+            "denshiNotice": "Seanime Denshi include un lettore multimediale integrato che è abilitato per impostazione predefinita.",
+            "titleExternal": "Lettore esterno",
+            "mpvHelp": "MPV è consigliato per migliorare il rendering dei sottotitoli e lo streaming torrent.",
+            "iinaHelp": "Sia MPV che IINA sono consigliati per macOS.",
+            "mpvRecommended": "MPV (Consigliato)",
+            "mpvInstallNote": "Su Windows, installare MPV facilmente utilizzando Scoop o Chocolatey. Su macOS, installare MPV utilizzando Homebrew.",
+            "mpvConfig": "Configurazione MPV",
+            "socketPath": "Presa / percorso del tubo",
+            "mpvSocketHelp": "Percorso per comunicazione MPV IPC",
+            "iinaConfig": "Configurazione IINA",
+            "iinaSocketHelp": "Percorso per comunicazione IINA IPC",
+            "iinaAlert": "Per far funzionare IINA con Seanime, verifica nelle impostazioni generali che <strong>Esci quando tutte le finestre sono chiuse</strong> sia <span className=\"underline\">attivo</span> e che <strong>Tieni aperta la finestra al termine della riproduzione</strong> sia <span className=\"underline\">disattivato</span>.",
+            "vlcConfig": "Configurazione VLC",
+            "vlcPath": "VLC Percorso eseguibile",
+            "mpcConfig": "Configurazione MPC-HC",
+            "mpcPath": "Percorso eseguibile MPC-HC"
+        },
+        "torrents": {
+            "title": "Download",
+            "description": "Configurare il client torrent per il download.",
+            "torrentClient": "Client Torrent",
+            "torrentStreaming": "Streaming via torrent",
+            "clientType": "Tipo di cliente",
+            "clientUrl": "URL del client",
+            "clientUsername": "Nome utente cliente",
+            "clientPassword": "Password client",
+            "client": "Client Torrent",
+            "clientHelp": "Client utilizzato per scaricare anime torrents",
+            "qbittorrentSettings": "Impostazioni qBittorrent",
+            "transmissionSettings": "Impostazioni Transmission",
+            "executablePath": "Percorso eseguibile"
+        },
+        "debrid": {
+            "title": "Servizio Debrid",
+            "description": "I servizi debrid offrono download più veloci e streaming cloud istantaneo.",
+            "serviceType": "Tipo di servizio",
+            "apiKey": "Chiave API",
+            "apiKeyHelp": "La chiave API fornita dal servizio Debrid."
+        },
+        "features": {
+            "title": "Caratteristiche aggiuntive",
+            "description": "Scegliere quali funzioni aggiuntive si desidera abilitare. È possibile abilitare o disabilitarle in seguito nelle impostazioni.",
+            "anilist": "Integrazione AniList",
+            "anilistHelp": "Sincronizza il tuo avanzamento anime e manga con AniList",
+            "discord": "Presenza ricca di Discord",
+            "discordHelp": "Mostra cosa stai guardando su Discord",
+            "notifications": "Notifiche di sistema",
+            "notificationsHelp": "Ricevi notifiche su nuovi episodi e aggiornamenti",
+            "items": {
+                "manga": "Manga",
+                "mangaDesc": "Leggi e scarica i capitoli manga",
+                "torrentStreaming": "Streaming via torrent",
+                "torrentStreamingDesc": "Stream torrent senza aspettare che vengano scaricati",
+                "adultContent": "Contenuto adulto",
+                "adultContentDesc": "Mostra contenuti per adulti in biblioteca e ricerca",
+                "onlineStream": "Streaming online",
+                "onlineStreamDesc": "Guarda anime da fonti online",
+                "richPresence": "Presenza ricca di Discord",
+                "richPresenceDesc": "Mostra cosa stai guardando su Discord",
+                "transcoding": "Transcodifica / Riproduzione diretta",
+                "transcodingDesc": "Streamare i file scaricati in altri dispositivi"
+            }
+        },
+        "buttons": {
+            "launch": "Avviare Seanime"
+        }
+    }
+}

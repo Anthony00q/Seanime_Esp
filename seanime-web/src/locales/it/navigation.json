@@ -1,0 +1,49 @@
+{
+    "navigation": {
+        "home": "Home",
+        "schedule": "Calendario",
+        "manga": "Manga",
+        "myLists": "Le mie liste",
+        "discover": "Scopri",
+        "search": "Cerca",
+        "torrentList": "Elenco torrent",
+        "torrentListSeeding": "Elenco torrent ({count} in seeding)",
+        "debrid": "Debrid",
+        "scanSummaries": "Report scansioni",
+        "autoDownloader": "Download automatici",
+        "more": "Altro",
+        "refreshAniList": "Aggiorna AniList",
+        "nakama": "Nakama",
+        "extensions": "Estensioni",
+        "offline": "Offline",
+        "settings": "Impostazioni",
+        "signIn": "Accedi",
+        "signOut": "Esci",
+        "login": "Accesso",
+        "loginWithAniList": "Accedi con AniList",
+        "loginDescription": "È consigliato usare un account AniList.",
+        "getAniListToken": "Ottieni il token AniList",
+        "enterToken": "Inserisci il token",
+        "tokenRequired": "Il token è obbligatorio",
+        "continue": "Continua",
+        "authenticating": "Accesso in corso…"
+    },
+    "dialog": {
+        "signOut": {
+            "title": "Esci",
+            "description": "Vuoi davvero uscire?"
+        },
+        "disableOfflineMode": {
+            "title": "Disattiva la modalità offline",
+            "description": "Vuoi davvero disattivare la modalità offline?",
+            "confirm": "Sì"
+        }
+    },
+    "offline": {
+        "animeLibrary": "Libreria anime",
+        "manga": "Manga",
+        "disableOfflineMode": "Disattiva la modalità offline",
+        "settings": "Impostazioni",
+        "offline": "Offline"
+    }
+}

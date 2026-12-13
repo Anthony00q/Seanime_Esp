@@ -1,0 +1,214 @@
+{
+    "home": {
+        "empty": {
+            "title": "La schermata iniziale è vuota",
+            "scanLibrary": "Scansiona la tua libreria anime",
+            "addSeries": "Aggiungi serie alla tua collezione",
+            "addCurrentlyWatching": "Aggiungi alla libreria le serie che stai guardando",
+            "noSeriesWatching": "Non stai guardando nessuna serie",
+            "addToList": "Aggiungi qualche serie alla lista «In visione» per iniziare"
+        },
+        "toolbar": {
+            "library": {
+                "tooltip": "Biblioteca di {username}"
+            },
+            "actions": {
+                "addMissingExtensions": "Aggiungere le estensioni mancanti",
+                "noTorrentProviders": "Nessun provider di torrent installato.",
+                "refreshTooltip": "Aggiorna la libreria anime",
+                "scanTooltip": "Scansiona la libreria anime"
+            },
+            "navigation": {
+                "home": "Home",
+                "localAnimeLibrary": "Libreria anime locale",
+                "libraryExplorer": "Esplora libreria",
+                "playlists": "Playlist"
+            },
+            "resolve": {
+                "unmatched": "Associa i file senza corrispondenza ({count})",
+                "hidden": "Gestisci i contenuti nascosti ({count})"
+            },
+            "dropdown": {
+                "searchInLibrary": "Ricerca in biblioteca",
+                "bulkActions": "Azioni di gruppo",
+                "ignoredFiles": "File ignorati",
+                "scanSummaries": "Report scansioni",
+                "playRandomAnime": "Riproduci un anime a caso"
+            }
+        },
+        "screen": {
+            "trendingRightNow": "Di tendenza",
+            "invalidItem": "Impossibile mostrare l’elemento \"{schemaName}\" perché mancano alcune opzioni obbligatorie."
+        },
+        "settings": {
+            "title": "Home",
+            "sections": {
+                "animeLibrary": "Libreria anime",
+                "homeLayout": "Disposizione della home",
+                "availableItems": "Elementi disponibili"
+            },
+            "options": {
+                "localAnimeOnly": "Solo anime locali",
+                "localAnimePlusStreaming": "Anime locali + Streaming",
+                "localOnlyDescription": "Mostra solo gli anime della libreria locale",
+                "streamingDescription": "Aggiunge alla libreria tutti gli anime della lista «In visione».",
+                "noItemsAdded": "Non hai ancora aggiunto elementi. Aggiungili qui sotto per personalizzare la home.",
+                "allItemsAdded": "Tutti gli elementi disponibili sono stati aggiunti alla schermata iniziale."
+            },
+            "configure": {
+                "title": "Configurare {name}",
+                "description": "Personalizza le impostazioni di questo elemento della home.",
+                "enterValue": "Inserisci {label}",
+                "selectValue": "Selezionare {label}",
+                "unsupportedFieldType": "Tipo di campo non supportato: {type}"
+            },
+            "toasts": {
+                "itemAdded": "Elemento aggiunto alla home",
+                "itemRemoved": "Elemento rimosso dalla home",
+                "layoutUpdated": "Disposizione della home aggiornata"
+            }
+        },
+        "settingsButton": {
+            "tooltip": "Impostazioni della home"
+        },
+        "stats": {
+            "library": "Libreria",
+            "files": "File",
+            "entries": "Voci",
+            "tvShows": "Serie TV",
+            "movies": "Film",
+            "specials": "Speciali"
+        },
+        "items": {
+            "centeredTitle": {
+                "name": "Titolo centrale",
+                "description": "Visualizza un testo incentrato."
+            },
+            "continueWatching": {
+                "name": "Continua a guardare",
+                "description": "Visualizza un elenco di episodi che stai guardando."
+            },
+            "continueWatchingHeader": {
+                "name": "Intestazione «Continua a guardare»",
+                "description": "Mostra un’intestazione con un carosello degli anime che stai guardando."
+            },
+            "animeLibrary": {
+                "name": "Libreria anime",
+                "description": "Mostra gli anime scaricati o che stai guardando, raggruppati per stato."
+            },
+            "myLists": {
+                "name": "Le mie liste",
+                "description": "Mostra i contenuti delle tue liste in base allo stato."
+            },
+            "localAnimeLibrary": {
+                "name": "Libreria anime locale",
+                "description": "Visualizza una griglia completa di anime che hai nella tua libreria locale."
+            },
+            "upcomingEpisodes": {
+                "name": "Prossimi episodi in libreria",
+                "description": "Visualizza una giostra dei prossimi episodi anime della tua libreria."
+            },
+            "airedRecently": {
+                "name": "Usciti di recente (tutte le serie)",
+                "description": "Mostra un carosello degli episodi usciti di recente."
+            },
+            "missedSequels": {
+                "name": "Sequel mancanti",
+                "description": "Mostra un carosello dei sequel che non sono nella tua collezione."
+            },
+            "animeScheduleCalendar": {
+                "name": "Calendario degli anime",
+                "description": "Mostra il calendario delle uscite degli episodi anime."
+            },
+            "localAnimeLibraryStats": {
+                "name": "Statistiche della libreria anime locale",
+                "description": "Visualizza le statistiche della tua libreria anime locale."
+            },
+            "discoverHeader": {
+                "name": "Intestazione «Scopri»",
+                "description": "Mostra un’intestazione con un carosello di anime di tendenza."
+            },
+            "animeCarousel": {
+                "name": "Carosello anime",
+                "description": "Mostra un carosello di anime in base alle opzioni selezionate."
+            },
+            "mangaCarousel": {
+                "name": "Carosello manga",
+                "description": "Mostra un carosello di manga in base alle opzioni selezionate."
+            },
+            "mangaLibrary": {
+                "name": "Libreria manga",
+                "description": "Visualizza un elenco di manga che hai nella tua libreria per stato."
+            },
+            "options": {
+                "text": "Testo",
+                "sorting": {
+                    "label": "Ordinazione",
+                    "popular": "Popolari",
+                    "trending": "Tendenza",
+                    "romajiTitle": "Romaji Titolo (A-Z)",
+                    "romajiTitleDesc": "Romaji Titolo (Z-A)",
+                    "englishTitle": "Titolo inglese (A-Z)",
+                    "englishTitleDesc": "Titolo inglese (Z-A)",
+                    "score": "Punteggio (0-10)",
+                    "scoreDesc": "Punteggio (10-0)"
+                },
+                "status": {
+                    "label": "Stato",
+                    "releasing": "Rilascio",
+                    "finished": "Finito",
+                    "notYetReleased": "Non ancora rilasciato"
+                },
+                "format": {
+                    "label": "Formato",
+                    "tv": "TV",
+                    "movie": "Film",
+                    "ova": "ORA",
+                    "ona": "ONA",
+                    "special": "Speciale",
+                    "manga": "Manga",
+                    "oneShot": "Un colpo"
+                },
+                "genres": {
+                    "label": "Generi"
+                },
+                "season": {
+                    "label": "Stagione",
+                    "winter": "Inverno",
+                    "spring": "Primavera",
+                    "summer": "Estate",
+                    "fall": "Caduta"
+                },
+                "year": {
+                    "label": "Anno"
+                },
+                "countryOfOrigin": {
+                    "label": "Paese di origine"
+                },
+                "layout": {
+                    "label": "Telaio",
+                    "grid": "Griglia",
+                    "carousel": "Carousel"
+                },
+                "type": {
+                    "label": "Tipo",
+                    "anime": "Anime",
+                    "manga": "Manga"
+                },
+                "carouselType": {
+                    "label": "Tipo",
+                    "myLists": "Le mie liste",
+                    "global": "Globale"
+                },
+                "customListName": {
+                    "label": "Nome elenco personalizzato"
+                },
+                "statuses": "Stati"
+            },
+            "kind": {
+                "row": "Riga",
+                "header": "Intestazione"
+            }
+        }
+    }
+}

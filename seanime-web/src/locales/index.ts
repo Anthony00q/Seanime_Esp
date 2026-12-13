@@ -83,6 +83,60 @@ import ptSettingsAdvanced from "./pt/settings/advanced.json"
 import ptSettingsUi from "./pt/settings/ui.json"
 import ptSettingsLocale from "./pt/settings/locale.json"
 
+// --- Importaciones de secciones en francés ---
+import frCommon from "./fr/common.json"
+import frHome from "./fr/home.json"
+import frNavigation from "./fr/navigation.json"
+import frVideoPlayer from "./fr/videoPlayer.json"
+import frFeatures from "./fr/features.json"
+import frEntry from "./fr/entry.json"
+import frToasts from "./fr/modules/toasts.json"
+import frDownloader from "./fr/modules/downloader.json"
+import frLibrary from "./fr/modules/library.json"
+import frStreaming from "./fr/modules/streaming.json"
+import frPlayback from "./fr/modules/playback.json"
+import frUiStatus from "./fr/modules/ui-status.json"
+import frServices from "./fr/modules/services.json"
+import frManga from "./fr/manga.json"
+import frExtensions from "./fr/extensions.json"
+import frAnilist from "./fr/anilist.json"
+import frGettingStarted from "./fr/gettingStarted.json"
+import frChangelogTour from "./fr/changelogTour.json"
+import frSettingsGeneral from "./fr/settings/general.json"
+import frSettingsLibrary from "./fr/settings/library.json"
+import frSettingsPlayers from "./fr/settings/players.json"
+import frSettingsStreaming from "./fr/settings/streaming.json"
+import frSettingsAdvanced from "./fr/settings/advanced.json"
+import frSettingsUi from "./fr/settings/ui.json"
+import frSettingsLocale from "./fr/settings/locale.json"
+
+// --- Importaciones de secciones en italiano ---
+import itCommon from "./it/common.json"
+import itHome from "./it/home.json"
+import itNavigation from "./it/navigation.json"
+import itVideoPlayer from "./it/videoPlayer.json"
+import itFeatures from "./it/features.json"
+import itEntry from "./it/entry.json"
+import itToasts from "./it/modules/toasts.json"
+import itDownloader from "./it/modules/downloader.json"
+import itLibrary from "./it/modules/library.json"
+import itStreaming from "./it/modules/streaming.json"
+import itPlayback from "./it/modules/playback.json"
+import itUiStatus from "./it/modules/ui-status.json"
+import itServices from "./it/modules/services.json"
+import itManga from "./it/manga.json"
+import itExtensions from "./it/extensions.json"
+import itAnilist from "./it/anilist.json"
+import itGettingStarted from "./it/gettingStarted.json"
+import itChangelogTour from "./it/changelogTour.json"
+import itSettingsGeneral from "./it/settings/general.json"
+import itSettingsLibrary from "./it/settings/library.json"
+import itSettingsPlayers from "./it/settings/players.json"
+import itSettingsStreaming from "./it/settings/streaming.json"
+import itSettingsAdvanced from "./it/settings/advanced.json"
+import itSettingsUi from "./it/settings/ui.json"
+import itSettingsLocale from "./it/settings/locale.json"
+
 // ---------------------------------------------------------------------------
 
 function flattenMessages(nestedMessages: Record<string, any>, prefix = "", acc: Record<string, string> = {}): Record<string, string> {
@@ -124,11 +178,29 @@ const ptModules = [
     ptSettingsAdvanced, ptSettingsUi, ptSettingsLocale
 ] as const;
 
+const frModules = [
+    frCommon, frHome, frNavigation, frVideoPlayer, frFeatures, frEntry,
+    frToasts, frDownloader, frLibrary, frStreaming, frPlayback, frUiStatus, frServices,
+    frManga, frExtensions, frAnilist, frGettingStarted, frChangelogTour,
+    frSettingsGeneral, frSettingsLibrary, frSettingsPlayers, frSettingsStreaming,
+    frSettingsAdvanced, frSettingsUi, frSettingsLocale
+] as const;
+
+const itModules = [
+    itCommon, itHome, itNavigation, itVideoPlayer, itFeatures, itEntry,
+    itToasts, itDownloader, itLibrary, itStreaming, itPlayback, itUiStatus, itServices,
+    itManga, itExtensions, itAnilist, itGettingStarted, itChangelogTour,
+    itSettingsGeneral, itSettingsLibrary, itSettingsPlayers, itSettingsStreaming,
+    itSettingsAdvanced, itSettingsUi, itSettingsLocale
+] as const;
+
 // Explicit imports stay local to the fork; adding a locale must register its modules here.
 const languageModules = {
     en: enModules,
     es: esModules,
     pt: ptModules,
+    fr: frModules,
+    it: itModules,
 } satisfies Record<Locale, readonly Record<string, unknown>[]>;
 
 // Inferencia estricta de la intersección de todos los JSON base

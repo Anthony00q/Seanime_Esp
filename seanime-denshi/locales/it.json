@@ -1,0 +1,22 @@
+{
+  "tray": {
+    "toggleVisibility": "Mostra/Nascondi",
+    "removeFromDock": "Rimuovi dal Dock",
+    "quit": "Esci da Seanime"
+  },
+  "error": {
+    "title": "Si è verificato un errore",
+    "uncaughtException": "Eccezione non gestita",
+    "checkLogs": "Consulta i log per maggiori dettagli.",
+    "mpvCoreStartFailed": "Seanime Denshi non è riuscito ad avviare MpvCore"
+  },
+  "logging": {
+    "restartNow": "Riavvia ora",
+    "later": "Più tardi",
+    "restartRequired": "Riavvio necessario",
+    "restartMessage": "Riavvia Seanime per applicare le modifiche ai log di MpvCore. Vuoi riavviare ora?"
+  },
+  "startup": {
+    "starting": "Avvio di Seanime"
+  }
+}
