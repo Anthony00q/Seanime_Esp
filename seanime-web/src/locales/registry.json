@@ -1,5 +1,7 @@
 {
     "en": { "name": "English", "intlLocale": "en-US", "htmlLang": "en" },
     "es": { "name": "Español", "intlLocale": "es", "htmlLang": "es" },
-    "pt": { "name": "Português", "intlLocale": "pt-BR", "htmlLang": "pt-BR" }
+    "pt": { "name": "Português", "intlLocale": "pt-BR", "htmlLang": "pt-BR" },
+    "fr": { "name": "Français", "intlLocale": "fr", "htmlLang": "fr" },
+    "it": { "name": "Italiano", "intlLocale": "it", "htmlLang": "it" }
 }

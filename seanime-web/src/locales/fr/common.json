@@ -1,0 +1,160 @@
+{
+    "common": {
+        "images": {
+            "banner": "Image de bannière",
+            "cover": "Image de couverture",
+            "episode": "Image de l’épisode",
+            "character": "Image du personnage",
+            "extension": "Icône d’extension"
+        },
+        "buttons": {
+            "save": "Enregistrer",
+            "cancel": "Annuler",
+            "add": "Ajouter",
+            "delete": "Supprimer",
+            "confirm": "Confirmer",
+            "close": "Fermer",
+            "edit": "Modifier",
+            "refresh": "Actualiser",
+            "scan": "Analyser",
+            "retry": "Réessayer",
+            "reload": "Recharger",
+            "reset": "Réinitialiser",
+            "open": "Ouvrir",
+            "start": "Démarrer",
+            "next": "Suivant",
+            "back": "Retour",
+            "skip": "Passer",
+            "done": "Terminé",
+            "previous": "Précédent",
+            "loadMore": "Charger plus",
+            "ok": "OK",
+            "openInExternalPlayer": "Ouvrir dans un lecteur externe"
+        },
+        "labels": {
+            "byAuthor": "Par {author}",
+            "episodesCount": "{count, plural, =0 {# épisode} one {# épisode} other {# épisodes}}",
+            "name": "Nom",
+            "type": "Type",
+            "status": "État",
+            "dialog": "Boîte de dialogue",
+            "drawer": "Tiroir",
+            "loading": "Chargement...",
+            "search": "Rechercher",
+            "settings": "Paramètres",
+            "yes": "Oui",
+            "no": "Non",
+            "all": "Tous",
+            "showAll": "Afficher tout",
+            "allLists": "Toutes les listes",
+            "none": "Aucune",
+            "custom": "Personnalisé",
+            "optional": "Facultatif",
+            "host": "Hôte",
+            "port": "Port",
+            "username": "Nom d’utilisateur",
+            "password": "Mot de passe",
+            "slowerForLargeLibraries": "Plus lentement pour les grandes bibliothèques",
+            "bestScore": "meilleur score",
+            "tags": "Tags",
+            "genres": "Genres",
+            "adult": "Adulte",
+            "sorting": "Tri",
+            "format": "Format",
+            "season": "Saison",
+            "year": "Année",
+            "openDirectory": "Ouvrir le répertoire",
+            "anilistId": "ID AniList",
+            "mediaId": "ID des médias",
+            "episodeNumber": "Épisode {number}",
+            "specialEpisodeNumber": "Épisode spécial {number}",
+            "episodeNumberAndMore": "Épisode {number} et {count} de plus",
+            "episodeNumberLabel": "Numéro de l’épisode",
+            "ep": "Ep",
+            "movie": "Film",
+            "minutesLeft": "{min} min restantes",
+            "date": "Date",
+            "openInLibraryExplorer": "Ouvrir dans l’explorateur de la bibliothèque",
+            "showAudienceScore": "Afficher la note du public",
+            "filler": "Filler",
+            "unidentified": "Non identifié",
+            "openMainMenu": "Ouvrir le menu principal"
+        },
+        "status": {
+            "connecting": "Connexion…"
+        },
+        "messages": {
+            "translationUnavailable": "Texte non disponible",
+            "areYouSure": "Voulez-vous vraiment continuer ?",
+            "itemNotFound": "Élément introuvable",
+            "itemNotFoundWithType": "Élément introuvable ({itemType})",
+            "nothingFetched": "Aucun résultat. Actualisez les options.",
+            "success": "Succès",
+            "noResults": "Aucun résultat trouvé",
+            "noOptions": "Aucune option trouvée",
+            "nothingToSee": "Rien à voir ici",
+            "nothingFound": "Rien trouvé",
+            "noTrailerFound": "Aucune bande-annonce trouvée",
+            "noMetadataFound": "Aucune métadonnée trouvée",
+            "unknownGPU": "GPU inconnu",
+            "unknown": "Inconnu",
+            "somethingWentWrong": "Quelque chose s’est mal passé :"
+        },
+        "placeholders": {
+            "example": "par exemple {value}",
+            "allGenres": "Tous les genres",
+            "allTags": "Toutes les étiquettes",
+            "allFormats": "Tous les formats",
+            "allSeasons": "Toutes les saisons",
+            "allStatuses": "Tous les statuts",
+            "allScores": "Tous les scores",
+            "allCountries": "Tous les pays",
+            "timeless": "Toutes les années",
+            "title": "Titre",
+            "all": "Tous"
+        },
+        "toast": {
+            "saved": "Enregistré",
+            "deleted": "Supprimé avec succès",
+            "added": "Ajouté avec succès",
+            "removed": "Supprimé avec succès",
+            "updated": "Mis à jour avec succès",
+            "error": "Une erreur s’est produite",
+            "copiedToClipboard": "Copié dans le presse-papiers",
+            "openingExternalPlayer": "Ouverture du fichier dans un lecteur externe."
+        },
+        "components": {
+            "fileTree": {
+                "likelyMatch": "Correspondance probable",
+                "searchFiles": "Rechercher des fichiers…",
+                "noFilesFound": "Aucun fichier correspondant à \"{search}\""
+            },
+            "fileSelector": {
+                "selectFileOrDirectory": "Sélectionnez un fichier ou un répertoire"
+            },
+            "directorySelector": {
+                "selectDirectory": "Sélectionner un répertoire",
+                "changeLibrary": "Changer de bibliothèque",
+                "suggestions": "Suggestions"
+            },
+            "mediaExclusion": {
+                "title": "Sélectionner l’anime à exclure du partage",
+                "countExcluded": "{count, plural, =0 {Aucun anime exclu du partage} one {# anime exclu du partage} other {# animes exclus du partage}}",
+                "notVisibleHint": "(ne sera pas visible pour les autres clients)",
+                "moreCount": "+{count}",
+                "editSelection": "Modifier la sélection",
+                "selectAnime": "Sélectionner un anime",
+                "description": "Sélectionnez l’anime que vous ne voulez pas partager avec d’autres clients. L’anime sélectionné ne sera pas visible pour les clients connectés.",
+                "selectAll": "Tout sélectionner",
+                "deselectAll": "Tout désélectionner",
+                "selectAdult": "Sélectionner les animes pour adultes",
+                "countSelected": "{count, plural, =0 {Aucune sélection} one {# anime sélectionné (non partagé)} other {# animes sélectionnés (non partagés)}}",
+                "done": "{count, plural, =0 {Terminé (aucune sélection)} one {Terminé (# sélectionné)} other {Terminé (# sélectionnés)}}"
+            },
+            "fields": {
+                "directory": "Répertoire"
+            },
+            "selectAllFiles": "Sélectionner tous les fichiers"
+        }
+    }
+}

@@ -1,0 +1,56 @@
+{
+    "onlinestream": {
+        "cancelTryingProviders": "Annuler d’essayer",
+        "tryAllProviders": "Essayez tous les fournisseurs disponibles",
+        "watchPartyProviderNotInstalled": "Watch Party: Le fournisseur utilisé par l’hôte n’est pas installé.",
+        "findOtherProviders": "Trouver d’autres fournisseurs",
+        "selectProvider": "Sélectionner le fournisseur",
+        "cache": "Cache",
+        "emptyCacheDescription": "Videz le cache si vous rencontrez des problèmes avec le flux.",
+        "emptyStreamCache": "Cache de flux vide",
+        "manualMatch": "Ajustement manuel",
+        "switchToSubs": "Passez aux sous-titres",
+        "switchToDub": "Passer à dub",
+        "switchToGridView": "Passer à la vue de grille",
+        "switchToListView": "Basculer dans la vue liste",
+        "noProviderSelected": "Aucun fournisseur sélectionné",
+        "providerError": "Erreur du fournisseur",
+        "loadingStream": "Chargement du flux",
+        "completeMovie": "Film complet",
+        "noWorkingProviders": "Aucun prestataire de services n’a été trouvé",
+        "stoppedTryingProviders": "Arrêt des fournisseurs d’essai",
+        "startingWatchParty": "Démarrage d’une watch party en streaming",
+        "dubbedSearchHelp": "S’applique uniquement aux fournisseurs qui supportent les dubs dans les résultats de recherche.",
+        "manualMatchDesc": "Correspondez à cet anime avec un résultat de recherche du fournisseur.",
+        "confirmMatchDesc": "Voulez-vous vraiment faire correspondre cet anime avec le résultat de la recherche ?",
+        "episodeListEnd": "Fin"
+    },
+    "nativePlayer": {
+        "errorPlayingStream": "Erreur lors de la lecture du flux. {error}"
+    },
+    "mediastream": {
+        "codecNotSupported": "Codec non pris en charge",
+        "playbackErrorOccurred": "Erreur de lecture",
+        "filePathNotFoundEpisode": "Chemin du fichier non trouvé épisode",
+        "switchToGridView": "Passer à la vue de grille",
+        "switchToListView": "Basculer dans la vue liste",
+        "playbackErrorTitle": "Titre de l’erreur de lecture",
+        "couldNotLoadMedia": "Impossible de charger les médias",
+        "playback": "Lecture",
+        "playbackInfo": "Informations de lecture",
+        "codecsCompatible": "Codecs compatibles",
+        "codecsNotCompatible": "Codecs non compatibles",
+        "streamType": "Type de flux",
+        "videoCodec": "Codec vidéo",
+        "audioCodec": "Codec audio",
+        "mediaContainerData": "Données sur les conteneurs multimédias",
+        "moreData": "Plus de données",
+        "switchToTranscoding": "Passer au transcodage",
+        "switchToTranscodingDesc": "Passer au transcodage desc",
+        "switchToDirectPlay": "Passer à la lecture directe"
+    },
+    "mediaLinks": {
+        "episodeNotFound": "Episode non trouvé",
+        "externalPlayerLinkNotSet": "Lien de lecture externe non configuré"
+    }
+}

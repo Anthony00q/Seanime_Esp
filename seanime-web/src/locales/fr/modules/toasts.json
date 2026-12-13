@@ -1,0 +1,295 @@
+{
+    "toast": {
+        "settings": {
+            "settingsSaved": "Paramètres enregistrés"
+        },
+        "anilist": {
+            "upToDate": "Mise à jour",
+            "entryUpdated": "Entrée mise à jour",
+            "entryDeleted": "Entrée supprimée",
+            "rateLimited": "AniList: Taux limité, réessayer en {seconds} secondes",
+            "apiBackOnline": "Le AniList API est de retour en ligne",
+            "apiIssues": "Le AniList API rencontre des problèmes (défauts {count} dans {time}), passant en mode cache seulement.",
+            "sessionExpired": "Votre session AniList a expiré. Veuillez vous connecter à nouveau.",
+            "updateProgressFailed": "Impossible de mettre à jour les progrès sur AniList"
+        },
+        "playlist": {
+            "created": "Créé",
+            "updated": "Mise à jour",
+            "deleted": "Supprimé",
+            "retrieveInfoFailed": "Impossible de récupérer les informations de playlist"
+        },
+        "auth": {
+            "authenticated": "Authentifié",
+            "loggedOut": "Attaché",
+            "invalidToken": "Jeton non valide"
+        },
+        "autoDownloader": {
+            "started": "Commencé",
+            "ruleCreated": "Règle créée",
+            "ruleUpdated": "Règle mise à jour",
+            "ruleDeleted": "Règle supprimée",
+            "itemDeleted": "Élément supprimé",
+            "profileCreated": "Profil créé",
+            "profileUpdated": "Profil mis à jour",
+            "profileDeleted": "Profil supprimé"
+        },
+        "debrid": {
+            "torrentAdded": "Torrent ajouté",
+            "downloadStarted": "Le téléchargement a commencé",
+            "downloadCancelled": "Télécharger annulé",
+            "torrentDeleted": "Torrent supprimé",
+            "streamCancelled": "Stream annulé",
+            "genericError": "Debrid : {error}"
+        },
+        "download": {
+            "filesDownloaded": "Fichiers téléchargés",
+            "updateDownloaded": "Mise à jour téléchargée",
+            "updateInstalled": "Mise à jour installée"
+        },
+        "extensions": {
+            "uninstalled": "Désinstallé",
+            "updated": "Mise à jour",
+            "configSaved": "Config sauvegardé",
+            "reloaded": "Rechargé",
+            "permissionsGranted": "Autorisations accordées",
+            "toggle": "{state, select, disabled {Extension désactivée.} enabled {Extension activée.} other {Extension mise à jour.}}",
+            "disabled": "Extension désactivée.",
+            "enabled": "Extension activée."
+        },
+        "filecache": {
+            "cacheCleared": "Cache nettoyée"
+        },
+        "local": {
+            "mediaAddedOffline": "Médias ajoutés hors ligne",
+            "offlineDataRemoved": "Données hors ligne supprimées",
+            "syncing": "Synchronisation",
+            "anilistUpdated": "Anilist mis à jour",
+            "offlineEnabled": "Offline activé",
+            "offlineDisabled": "Désactivé hors ligne"
+        },
+        "localfiles": {
+            "metadataUpdated": "Mise à jour des métadonnées",
+            "filesDeleted": "Fichiers supprimés",
+            "emptyDirsRemoved": "Vide",
+            "imported": "Importé"
+        },
+        "mal": {
+            "loggedOut": "Attaché"
+        },
+        "manga": {
+            "mappingAdded": "Cartographie ajoutée",
+            "mappingRemoved": "Cartographie supprimée",
+            "sourceRefreshStarted": "Actualisation des sources lancée",
+            "sourcesRefreshed": "Sources actualisées"
+        },
+        "mangaDownload": {
+            "downloading": "Téléchargement",
+            "queueStopped": "Arrêt de la file",
+            "queueCleared": "Heure de la réponse",
+            "erroredReset": "Erreur de réinitialisation",
+            "chaptersDeleted": "Chapitres supprimés"
+        },
+        "metadata": {
+            "fillerFetched": "Remplissage récupéré",
+            "fillerRemoved": "Remplissage enlevé",
+            "updated": "Mise à jour",
+            "removed": "Supprimé"
+        },
+        "onlinestream": {
+            "cacheEmptied": "Cache vidée",
+            "mappingAdded": "Cartographie ajoutée",
+            "mappingRemoved": "Cartographie supprimée"
+        },
+        "playback": {
+            "playlistCancelled": "Liste de lecture annulée",
+            "nextFile": "Fichier suivant",
+            "randomEpisode": "Épisode aléatoire",
+            "nextEpisode": "Prochain épisode"
+        },
+        "status": {
+            "logsDeleted": "Logs supprimés",
+            "couldntFetchLogs": "Impossible de récupérer les journaux",
+            "failedToCopyLogs": "Impossible de copier les journaux : {error}",
+            "gcCompleted": "Gc terminé",
+            "generatingProfile": "Générer le profil {profileType}...",
+            "profileDownloaded": "Profil {profileType} téléchargé",
+            "failedToDownloadProfile": "Impossible de télécharger le profil {profileType}",
+            "generatingGoroutineProfile": "Génération du profil goroutine",
+            "goroutineProfileDownloaded": "Profil Goroutine téléchargé",
+            "failedToDownloadGoroutineProfile": "Impossible de télécharger le profil goroutine",
+            "generatingCpuProfile": "Générer un profil CPU pour {duration} secondes...",
+            "cpuProfileDownloaded": "Profil CPU ({duration}) téléchargé",
+            "failedToDownloadCpuProfile": "Impossible de télécharger le profil cpu",
+            "homeUpdated": "Accueil mis à jour"
+        },
+        "theme": {
+            "uiSettingsSaved": "Paramètres Ui enregistrés"
+        },
+        "torrentClient": {
+            "actionPerformed": "Action effectuée",
+            "downloadStarted": "Le téléchargement a commencé",
+            "globalSpeedLimitsUpdated": "Mise à jour des limites de vitesse mondiales",
+            "torrentFilesMoved": "Fichiers Torrent déplacés",
+            "torrentRenamed": "Torrent rebaptisé",
+            "magnetLinkAdded": "Lien magnétique ajouté",
+            "reannouncedToTrackers": "Annoncé aux trackers",
+            "trackerAdded": "Suivi ajouté",
+            "trackerRemoved": "Tracker enlevé"
+        },
+        "torrentstream": {
+            "streamStopped": "Arrêt du flux",
+            "torrentDropped": "Torrent est tombé",
+            "downloadDirNotExist": "Télécharger n’existe pas",
+            "downloadDirNotDir": "Télécharger dir pas dir"
+        },
+        "nakama": {
+            "failedToParseRoomUrl": "Impossible d’analyser la pièce URL",
+            "failedToConnectRoom": "Impossible de se connecter au serveur de chambre",
+            "failedToReconnect": "Impossible de se reconnecter à la chambre. Veuillez créer une nouvelle chambre.",
+            "failedToConnectHost": "Impossible de se connecter à l’hôte Nakama après plusieurs tentatives."
+        },
+        "watchParty": {
+            "peerNotFound": "Peer non trouvé en session",
+            "failedPrepareDebrid": "Watch party : impossible de préparer le flux Debrid",
+            "missingTorrentParams": "Watch party : lecture impossible. L’hôte n’a pas fourni les paramètres de démarrage du flux torrent",
+            "torrentNotEnabled": "Watch party : lecture impossible. Le streaming par torrent est désactivé",
+            "missingOnlinestreamParams": "Watch party : lecture impossible. L’hôte n’a pas fourni les paramètres du streaming en ligne",
+            "customNoTracking": "Le suivi des progrès ne sera pas disponible pour les sources personnalisées.",
+            "playFailedGeneric": "Watch party : lecture impossible : {error}"
+        },
+        "animeCollection": {
+            "mediaAdded": "Médias ajoutés"
+        },
+        "animeEntries": {
+            "filesMatched": "Fichiers correspondants",
+            "progressUpdated": "Progrès réalisés"
+        },
+        "client": {
+            "featureDisabled": "Fonction désactivée",
+            "anilistRateLimit": "Anilist limite de taux",
+            "anilistError": "Erreur AniList : {error}",
+            "error": "Erreur : {error}",
+            "noResponse": "Pas de réponse",
+            "unknownError": "Erreur inconnue",
+            "mangaNoPagesFound": "Aucune page trouvée pour ce chapitre",
+            "mangaNoChaptersFound": "Aucun chapitre trouvé pour ce manga",
+            "mangaChapterNotFound": "Chapitre non trouvé",
+            "mangaProviderNotFound": "Fournisseur introuvable et le chapitre n’est pas téléchargé"
+        },
+        "subtitles": {
+            "uploadFailed": "Impossible de télécharger le fichier sous-titre : {error}",
+            "conversionFailed": "Impossible de convertir le fichier sous-titre : {error}"
+        },
+        "plugin": {
+            "genericError": "Erreur de greffon : {error}"
+        },
+        "serverErrors": {
+            "validation": {
+                "listEntryNotFound": "Entrée de la liste non trouvée",
+                "anilistRateLimit": "AniList a renvoyé une erreur, probablement en raison d’une limite de taux",
+                "anilistWait": "AniList a renvoyé une erreur. Attendez une minute avant d’actualiser",
+                "noMediaFiles": "Aucun fichier local trouvé pour ce média",
+                "localFileNotFound": "Fichier local introuvable",
+                "noDirectoryFiles": "Aucun fichier local trouvé dans le répertoire sélectionné",
+                "destinationRequired": "Une destination est requise",
+                "mediaIdRequired": "Un ID média est requis",
+                "invalidRule": "Règle non valide",
+                "profileNameRequired": "Un nom de profil est requis",
+                "invalidProfileId": "ID de profil non valide",
+                "providerExtensionNotFound": "Extension du fournisseur non trouvée",
+                "dummyDebridDisabled": "Le service Debrid de test est désactivé",
+                "dummyDebridSettingsNotFound": "Paramètres du service Debrid de test introuvables",
+                "noLocalFiles": "Aucun fichier local trouvé",
+                "mediaProgressRequired": "Une identification des médias et des progrès sont nécessaires",
+                "invalidMediaId": "ID de support non valide",
+                "invalidRefreshMode": "Mode de rafraîchissement de la source de manga non valide",
+                "providerMangaRequired": "Un fournisseur et un ID de manga sont requis",
+                "localProviderNotFound": "Fournisseur de manga local introuvable",
+                "mediastreamSettingsNotFound": "Paramètres de diffusion des médias non trouvés",
+                "messageRequired": "Le message ne peut pas être vide",
+                "unavailable": "Indisponible",
+                "mobileUpdateUnsupported": "L’auto-mise à jour n’est pas prise en charge sur les plateformes mobiles",
+                "torrentstreamSettingsNotFound": "Paramètres de streaming Torrent introuvables",
+                "missingTorrentHash": "Hash torrent manquant",
+                "destinationNotLibrary": "La destination n’est pas un chemin de bibliothèque"
+            },
+            "screenshots": {
+                "filenameMustNotContainPath": "Le nom du fichier ne doit pas contenir de chemin",
+                "configureFolderFirst": "Configurer d’abord un dossier de capture d’écran dans les paramètres",
+                "useConfiguredFolder": "Les captures d’écran doivent être enregistrées dans le dossier configuré",
+                "openDirectoryFailed": "Impossible d’ouvrir le dossier de capture d’écran : {error}"
+            },
+            "common": {
+                "invalidId": "ID non valide",
+                "missingArguments": "Arguments manquants",
+                "missingRequiredFields": "Champs manquants",
+                "destinationNotFound": "Destination non trouvée",
+                "destinationMustBeAbsolute": "La destination doit être un chemin absolu",
+                "directoryNotFound": "Répertoire non trouvé",
+                "clientSessionNotFound": "Session client introuvable"
+            },
+            "logs": {
+                "cannotDeleteNewestLog": "Impossible de supprimer le fichier journal le plus récent",
+                "invalidFilename": "Nom de fichier non valide",
+                "unsupportedFileExtension": "Extension de fichier non prise en charge",
+                "failedToLookupMemoryProfile": "Impossible de chercher le profil mémoire",
+                "failedToLookupGoroutineProfile": "Échec de la recherche du profil goroutine"
+            },
+            "settings": {
+                "libraryPathsNested": "Les chemins de bibliothèque ne peuvent être des sous-répertoires les uns des autres",
+                "settingsPathEmpty": "Le chemin des paramètres est vide",
+                "intervalTooShort": "L’intervalle doit être d’au moins 15 minutes."
+            },
+            "torrentClient": {
+                "couldNotStart": "Impossible de démarrer le client torrent, vérifiez vos paramètres",
+                "couldNotContact": "Impossible de contacter le client torrent, de vérifier vos paramètres ou de s’assurer qu’il fonctionne",
+                "smartSelectMultiple": "Smart select n’est pas pris en charge pour plusieurs torrents",
+                "notActive": "Le client torrent Seanime n’est pas actif",
+                "actionOnlySeanime": "Cette action est uniquement disponible pour le client torrent Seanime"
+            },
+            "debrid": {
+                "settingsNotFound": "Paramètres Debrid introuvables",
+                "providerNotSet": "Fournisseur Debrid non configuré",
+                "notAuthenticated": "Non authentifiée",
+                "failedToAuthenticate": "Échec de l’authentification",
+                "streamInterrupted": "Flux interrompu",
+                "noTorrentsFound": "Aucun torrent trouvé, veuillez sélectionner manuellement"
+            },
+            "download": {
+                "invalidVersionString": "Chaîne de version non valide",
+                "verificationCodeExpired": "Le code de vérification a expiré",
+                "invalidVerificationCode": "Code de vérification non valide",
+                "failedMultiple": "Impossible de télécharger plusieurs fichiers",
+                "failedToUpdateStatus": "Impossible de télécharger la mise à jour : état {status}",
+                "failedToUpdate": "Impossible de télécharger la mise à jour : {error}",
+                "invalidDownloadUrl": "Téléchargement non valide URL: {error}"
+            },
+            "nakama": {
+                "hostNotSharing": "L’hôte ne partage pas sa bibliothèque d’anime",
+                "notConnectedToHost": "Non connecté à l’hôte",
+                "onlyHostsCreate": "Seuls les hôtes peuvent créer des watch parties",
+                "hostsCannotJoin": "Les hôtes ne peuvent se joindre aux équipes de surveillance",
+                "notActingAsHost": "Le serveur n’est pas en mode hôte"
+            },
+            "onlinestream": {
+                "enableInSettings": "Activer le streaming en ligne dans les paramètres"
+            }
+        }
+    },
+    "mpv": {
+        "toast": {
+            "configUnavailable": "Les fichiers de configuration de MPV ne sont pas disponibles dans cette version de Denshi",
+            "writeConfigFailed": "Impossible d’écrire la configuration MPV",
+            "applySubtitleFailed": "Impossible d’appliquer les paramètres de sous-titres",
+            "togglePipFailed": "Impossible de basculer PiP",
+            "captureScreenshotFailed": "Impossible de capturer la capture d’écran",
+            "noVideoElement": "Aucun élément vidéo trouvé pour capturer",
+            "canvasFailed": "Impossible de créer le contexte de la toile",
+            "saveScreenshotFailed": "Impossible d’enregistrer la capture d’écran sur le serveur",
+            "unsupportedSubtitle": "Format de sous-titre non pris en charge",
+            "screenshotFolderSaved": "Dossier de capture d’écran enregistré",
+            "screenshotFolderFailed": "Impossible d’enregistrer le dossier screenshot"
+        }
+    }
+}

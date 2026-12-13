@@ -1,0 +1,49 @@
+{
+    "navigation": {
+        "home": "Accueil",
+        "schedule": "Calendrier",
+        "manga": "Manga",
+        "myLists": "Mes listes",
+        "discover": "Découvrir",
+        "search": "Rechercher",
+        "torrentList": "Liste des torrents",
+        "torrentListSeeding": "Liste des torrents ({count} en partage)",
+        "debrid": "Debrid",
+        "scanSummaries": "Rapports d’analyse",
+        "autoDownloader": "Téléchargement auto",
+        "more": "Plus",
+        "refreshAniList": "Actualiser AniList",
+        "nakama": "Nakama",
+        "extensions": "Extensions",
+        "offline": "Hors ligne",
+        "settings": "Paramètres",
+        "signIn": "Se connecter",
+        "signOut": "Se déconnecter",
+        "login": "Connexion",
+        "loginWithAniList": "Se connecter avec AniList",
+        "loginDescription": "Il est recommandé d’utiliser un compte AniList.",
+        "getAniListToken": "Obtenir le jeton AniList",
+        "enterToken": "Saisissez le jeton",
+        "tokenRequired": "Le jeton est obligatoire",
+        "continue": "Continuer",
+        "authenticating": "Connexion en cours…"
+    },
+    "dialog": {
+        "signOut": {
+            "title": "Se déconnecter",
+            "description": "Voulez-vous vraiment vous déconnecter ?"
+        },
+        "disableOfflineMode": {
+            "title": "Désactiver le mode hors ligne",
+            "description": "Voulez-vous vraiment désactiver le mode hors ligne ?",
+            "confirm": "Oui"
+        }
+    },
+    "offline": {
+        "animeLibrary": "Bibliothèque d’animes",
+        "manga": "Manga",
+        "disableOfflineMode": "Désactiver le mode hors ligne",
+        "settings": "Paramètres",
+        "offline": "Hors ligne"
+    }
+}

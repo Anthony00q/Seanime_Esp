@@ -1,0 +1,68 @@
+{
+    "continueWatching": {
+        "heading": "Continua a guardare",
+        "title": "Continua a guardare"
+    },
+    "progressTracking": {
+        "buttonLabel": "Attualmente guardando",
+        "playNextEpisode": "Riproduci l’episodio successivo",
+        "stopPlaylist": "Riproduci il successivo",
+        "stopPlaylistDesc": "Sei sicuro di voler fermare la playlist? Sarà cancellato.",
+        "progressUpdated": "Progressi aggiornati",
+        "autoUpdateInfo": "I tuoi progressi saranno aggiornati automaticamente",
+        "updateProgressNow": "Aggiornare i progressi",
+        "playingExternally": "Riproduzione in un lettore esterno",
+        "stop": "Interrompi",
+        "openExternalPlayer": "Aprire nel lettore esterno",
+        "playlistTitle": "Lista dei giochi",
+        "remainingEpisodes": "{count} episodio dopo questo",
+        "nextLabel": "Avanti",
+        "playNext": "Riproduci il successivo",
+        "playerClosed": "Lettore chiuso"
+    },
+    "autoplay": {
+        "requestingNextEpisode": "Richiedi il prossimo episodio",
+        "playingNextEpisode": "Riproduzione dell’episodio successivo",
+        "failedToPlayNextEpisode": "Non ha giocato il prossimo episodio",
+        "title": "Titolo",
+        "playNow": "Riproduci ora"
+    },
+    "playlist": {
+        "watched": "Guardato"
+    },
+    "playlists": {
+        "title": "Playlist",
+        "startingPlaylist": "Avviare la playlist",
+        "playingEpisode": "Riproduzione dell’episodio {episode} di {anime}",
+        "pleaseEnterPlaylistName": "Inserisci il nome della playlist",
+        "editPlaylist": "Modifica della playlist",
+        "createPlaylist": "Crea playlist",
+        "addNewPlaylist": "Aggiungi alla nuova playlist",
+        "addToPlaylist": "Aggiungi alla playlist",
+        "update": "Aggiornamento",
+        "create": "Creare",
+        "deletePlaylist": "Cancella playlist",
+        "noPlaylists": "Nessuna playlist"
+    },
+    "playlistEditor": {
+        "addEpisodes": "Aggiungi episodi",
+        "notInLibraryOrWatching": "Questo anime non è nella tua libreria o attualmente guardando la collezione.",
+        "selectAnime": "Seleziona un anime",
+        "episodeAlreadyAdded": "Episodio già aggiunto",
+        "episodeAdded": "Episodio aggiunto alla playlist",
+        "maxEpisodes": "Non puoi aggiungere più di {count} episodi a una playlist"
+    },
+    "playlistManager": {
+        "updateProgress": "Aggiornamento del progresso",
+        "updateProgressDesc": "Aggiornamento del progresso desc",
+        "playlistName": "Lista di riproduzione: {name}",
+        "reopenEpisode": "Riaprire l’episodio",
+        "stopPlaylist": "Stop alla playlist",
+        "torrentStreaming": "Streaming via torrent",
+        "debridStreaming": "Streaming via Debrid",
+        "onlineStreaming": "Streaming online",
+        "selectAll": "Seleziona tutto",
+        "deselectAll": "Deseletti tutti",
+        "noEpisodesFound": "Nessun episodio trovato"
+    }
+}

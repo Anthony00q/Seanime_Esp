@@ -1,0 +1,56 @@
+{
+    "onlinestream": {
+        "cancelTryingProviders": "Annullare la prova",
+        "tryAllProviders": "Prova tutti i fornitori disponibili",
+        "watchPartyProviderNotInstalled": "Watch party: la fonte usata dall’host non è installata.",
+        "findOtherProviders": "Trova altri fornitori",
+        "selectProvider": "Seleziona fornitore",
+        "cache": "Cache",
+        "emptyCacheDescription": "Svuotare la cache se si verificano problemi con il flusso.",
+        "emptyStreamCache": "Cache di flusso vuoto",
+        "manualMatch": "Abbinamento manuale",
+        "switchToSubs": "Passare ai sottotitoli",
+        "switchToDub": "Passare a dub",
+        "switchToGridView": "Passare alla vista della griglia",
+        "switchToListView": "Passare alla visualizzazione elenco",
+        "noProviderSelected": "Nessun fornitore selezionato",
+        "providerError": "Errore del provider",
+        "loadingStream": "Flusso di caricamento",
+        "completeMovie": "Film completo",
+        "noWorkingProviders": "Nessun fornitore di lavoro trovato",
+        "stoppedTryingProviders": "Fornitori di prova bloccati",
+        "startingWatchParty": "Avvio della watch party in streaming",
+        "dubbedSearchHelp": "Si applica solo ai fornitori che supportano i dubs nei risultati di ricerca.",
+        "manualMatchDesc": "Abbina questo anime con un risultato di ricerca dal fornitore.",
+        "confirmMatchDesc": "Sei sicuro di voler abbinare questo anime al risultato della ricerca?",
+        "episodeListEnd": "Fine"
+    },
+    "nativePlayer": {
+        "errorPlayingStream": "Errore in streaming. {error}"
+    },
+    "mediastream": {
+        "codecNotSupported": "Codice non supportato",
+        "playbackErrorOccurred": "Errore di riproduzione si è verificato",
+        "filePathNotFoundEpisode": "Percorso file non trovato episodio",
+        "switchToGridView": "Passare alla vista della griglia",
+        "switchToListView": "Passare alla visualizzazione elenco",
+        "playbackErrorTitle": "Titolo errore di riproduzione",
+        "couldNotLoadMedia": "Non poteva caricare i supporti",
+        "playback": "Riproduzione",
+        "playbackInfo": "Info di riproduzione",
+        "codecsCompatible": "Codice compatibile",
+        "codecsNotCompatible": "Codici non compatibili",
+        "streamType": "Tipo di flusso",
+        "videoCodec": "Codice video",
+        "audioCodec": "Codice audio",
+        "mediaContainerData": "Dati dei container media",
+        "moreData": "Altri dati",
+        "switchToTranscoding": "Passare a transcodifica",
+        "switchToTranscodingDesc": "Passare a transcoding desc",
+        "switchToDirectPlay": "Passa alla riproduzione diretta"
+    },
+    "mediaLinks": {
+        "episodeNotFound": "Non trovato",
+        "externalPlayerLinkNotSet": "Link per il lettore esterno non configurato"
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "settings": {
+        "locale": {
+            "title": "Lingua",
+            "fieldLabel": "Lingua dell’app",
+            "apply": "Applica lingua",
+            "desktopHelp": "La modifica avrà effetto al riavvio di Seanime.",
+            "webHelp": "La modifica avrà effetto al ricaricamento della pagina.",
+            "confirmTitle": "Cambia lingua",
+            "restartDescription": "Seanime si riavvierà per passare a \"{language}\".",
+            "reloadDescription": "La pagina verrà ricaricata per passare a \"{language}\".",
+            "restartApp": "Riavvia Seanime",
+            "reloadPage": "Ricarica pagina",
+            "unsavedChanges": "Le altre modifiche non salvate andranno perse.",
+            "applying": "Cambio della lingua in corso…",
+            "changeFailed": "Impossibile cambiare la lingua. Riprova."
+        }
+    }
+}

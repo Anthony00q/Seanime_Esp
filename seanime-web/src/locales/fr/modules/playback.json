@@ -1,0 +1,68 @@
+{
+    "continueWatching": {
+        "heading": "Reprendre la lecture",
+        "title": "Reprendre la lecture"
+    },
+    "progressTracking": {
+        "buttonLabel": "À l’heure actuelle",
+        "playNextEpisode": "Lire l’épisode suivant",
+        "stopPlaylist": "Lire le suivant",
+        "stopPlaylistDesc": "Voulez-vous vraiment arrêter la playlist ? Elle sera supprimée.",
+        "progressUpdated": "Progrès réalisés",
+        "autoUpdateInfo": "Vos progrès seront mis à jour automatiquement",
+        "updateProgressNow": "Actualiser les progrès",
+        "playingExternally": "Lecture dans un lecteur externe",
+        "stop": "Arrêter",
+        "openExternalPlayer": "Ouvrir dans un lecteur externe",
+        "playlistTitle": "Liste de lecture",
+        "remainingEpisodes": "épisode {count} après ceci",
+        "nextLabel": "Suivant",
+        "playNext": "Lire le suivant",
+        "playerClosed": "Lecteur fermé"
+    },
+    "autoplay": {
+        "requestingNextEpisode": "Demande d’épisode suivant",
+        "playingNextEpisode": "Lecture de l’épisode suivant",
+        "failedToPlayNextEpisode": "Échec de l’épisode suivant",
+        "title": "Titre",
+        "playNow": "Lire maintenant"
+    },
+    "playlist": {
+        "watched": "Surveillée"
+    },
+    "playlists": {
+        "title": "Playlists",
+        "startingPlaylist": "Démarrer la liste de lecture",
+        "playingEpisode": "Lecture de l’épisode {episode} de {anime}",
+        "pleaseEnterPlaylistName": "Veuillez saisir le nom de la playlist",
+        "editPlaylist": "Modifier la liste de lecture",
+        "createPlaylist": "Créer une liste de lecture",
+        "addNewPlaylist": "Ajouter à une nouvelle playlist",
+        "addToPlaylist": "Ajouter à la playlist",
+        "update": "Mise à jour",
+        "create": "Créer",
+        "deletePlaylist": "Supprimer la liste de lecture",
+        "noPlaylists": "Pas de listes de lecture"
+    },
+    "playlistEditor": {
+        "addEpisodes": "Ajouter des épisodes",
+        "notInLibraryOrWatching": "Cet anime n’est pas dans votre bibliothèque ou regarde actuellement la collection.",
+        "selectAnime": "Sélectionner un anime",
+        "episodeAlreadyAdded": "Episode déjà ajouté",
+        "episodeAdded": "Episode ajouté à playlist",
+        "maxEpisodes": "Vous ne pouvez pas ajouter plus de {count} épisodes à une playlist"
+    },
+    "playlistManager": {
+        "updateProgress": "Mise à jour des progrès",
+        "updateProgressDesc": "Mettre à jour les progrès accomplis",
+        "playlistName": "Liste de lecture : {name}",
+        "reopenEpisode": "Réouverture de l’épisode",
+        "stopPlaylist": "Arrêter la liste de lecture",
+        "torrentStreaming": "Streaming par torrent",
+        "debridStreaming": "Streaming via Debrid",
+        "onlineStreaming": "Diffusion en ligne",
+        "selectAll": "Tout sélectionner",
+        "deselectAll": "Tout désélectionner",
+        "noEpisodesFound": "Aucun épisode trouvé"
+    }
+}

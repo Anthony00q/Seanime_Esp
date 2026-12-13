@@ -7,7 +7,7 @@ afterEach(() => {
     vi.resetModules()
 })
 
-it("derives selection, validation, storage and HTML language for a fourth regional locale", async () => {
+it("derives selection, validation, storage and HTML language for an extra regional locale", async () => {
     vi.resetModules()
     vi.doMock("../registry.json", () => ({
         default: { ...registry, "fr-CA": { name: "Français canadien", intlLocale: "fr-CA", htmlLang: "fr-CA" } },
@@ -18,8 +18,7 @@ it("derives selection, validation, storage and HTML language for a fourth region
     })
     vi.stubGlobal("document", { documentElement: { lang: "" } })
     const config = await import("../config")
-    expect(config.supportedLocales).toHaveLength(4)
-    expect(config.supportedLocales).toContain("fr-CA")
+    expect(config.supportedLocales).toEqual([...Object.keys(registry), "fr-CA"])
     expect(config.localeNames).toHaveProperty("fr-CA", "Français canadien")
     expect(config.isValidLocale("fr-CA")).toBe(true)
     expect(config.isValidLocale("../fr-CA")).toBe(false)

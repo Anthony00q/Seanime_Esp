@@ -1,0 +1,160 @@
+{
+    "changelogTour": {
+        "3_5_0": {
+            "introTitle": "Cosa c’è di nuovo in 3.5.0?",
+            "introDesc": "Diamo un’occhiata ad alcune delle nuove caratteristiche.",
+            "scanner": {
+                "title": "Nuovo scanner",
+                "content": "La logica interna dello scanner è stata completamente rinnovata e ora utilizza un algoritmo più contestualmente consapevole e preciso."
+            },
+            "scanner2": {
+                "title": "Nuovo scanner",
+                "content": "Lo scanner ora supporta Anime Offline Database per la corrispondenza dei dati."
+            },
+            "scanner3": {
+                "title": "Configurazione scanner",
+                "content": "Ora puoi regolare il modo in cui lo scanner associa i file. Consulta la documentazione per maggiori dettagli."
+            },
+            "issueRecorder": {
+                "title": "Registratore di numeri",
+                "contentText": "Il registratore di problemi è stato migliorato e ora può registrare l’interfaccia utente, rendendo i rapporti di bug più dettagliati."
+            },
+            "transcodeNewPlayer": {
+                "title": "Lettore con transcodifica",
+                "content": "Transcoding/Direct Play utilizza ora il lettore personalizzato di Seanime, utilizzato anche da Seanime Denshi e streaming online."
+            },
+            "search": {
+                "title": "Cerca",
+                "content": "La voce del menu di ricerca ora apre la pagina di ricerca. È inoltre possibile cercare rapidamente da qualsiasi pagina premendo ’S’."
+            },
+            "entry": {
+                "title": "Novità del lettore",
+                "contentText": "Premere ’H’ per cercare rapidamente i personaggi mentre si guarda. Premere ’Z’ per attivare Stats per Nerds."
+            }
+        },
+        "3_7_0": {
+            "introTitle": "Cosa c’è di nuovo in 3.7.0?",
+            "introDesc": "Diamo un’occhiata ad alcune delle nuove caratteristiche.",
+            "security": {
+                "title": "Miglioramenti di sicurezza",
+                "content": "3.7.0 include diversi miglioramenti di sicurezza, tra cui modalità sicure."
+            },
+            "tags": {
+                "title": "Tags",
+                "content": "La pagina di ricerca ora permette la ricerca per tag."
+            },
+            "adultContent": {
+                "title": "Contenuto adulto nella ricerca globale",
+                "content": "La ricerca globale non filtra più i contenuti per adulti se lo hai abilitato. (Ricorda: premere ’S’ per aprire la ricerca globale)"
+            },
+            "bugFixes": {
+                "title": "Correzioni di bug",
+                "content": "Diversi bug sono stati fissati in questa versione, tra cui alcuni relativi a Seanime Denshi e plugin."
+            }
+        },
+        "3_8_0": {
+            "introTitle": "Cosa c’è di nuovo in 3.8.0?",
+            "introDesc": "Diamo un’occhiata alle più grandi aggiunte in questa versione.",
+            "torrentSearch": {
+                "title": "Torrent Cerca e scarica",
+                "content": "La ricerca Torrent può ora essere ampliata su più fornitori in una sola volta. Questa versione risolve anche alcuni casi di bordo nei download Debrid."
+            },
+            "subtitleTranslation": {
+                "title": "Traduzione sottile",
+                "content": "Il Traduttore Subtitle ora supporta LLM locali compatibili con OpenAI, quindi strumenti come LM Studio e Ollama possono essere utilizzati come backend di traduzione locale."
+            },
+            "externalPlayerLink": {
+                "title": "File sottotitolo locali",
+                "content": "I file dei sottotitoli locali vengono ora rilevati nella cartella del video. I link per il player esterno possono usarli tramite la variabile «{subtitleUrl}»."
+            },
+            "spoilers": {
+                "title": "Nascondi Spoilers",
+                "content": "Nelle pagine anime, il nuovo comando ’/spoilers’ consente di attivare gli spoiler per questo anime specifico."
+            },
+            "onlineStreaming": {
+                "title": "Streaming online",
+                "content": "Lo streaming online utilizza ora un nuovo proxy basato su HTTP/1 e può passare automaticamente tra i provider fino a quando non trova uno che funziona."
+            },
+            "defaultEpisodeSource": {
+                "title": "Fonte dell’episodio predefinito",
+                "content": "Scegliere quale sorgente episodio Seanime dovrebbe essere aperto per impostazione predefinita quando si accede a una pagina anime."
+            },
+            "uiSettingsRedesign": {
+                "title": "Nuove impostazioni dell’interfaccia",
+                "content": "Il pannello delle impostazioni dell’interfaccia utente è stato ridisegnato per una navigazione più semplice."
+            },
+            "precarga": {
+                "title": "Precarico della rotta",
+                "content": "Seanime può ora precaricare le rotte in background per la navigazione istantanea. È possibile regolare il comportamento di precarico nel nuovo pannello impostazioni UI."
+            },
+            "entryHeader": {
+                "title": "Interfaccia aggiornata",
+                "content": "L’intestazione mediatica è stata leggermente ridisegnata e ci sono anche nuove animazioni e transizioni per un’esperienza più fluida."
+            },
+            "extensions": {
+                "title": "Estensioni",
+                "content": "Le estensioni possono ora essere disabilitate senza disinstallarle, e i plugin hanno nuove API per le impostazioni, l’autenticazione e la gestione delle estensioni."
+            },
+            "extensionSecureMode": {
+                "title": "Modalità di estensione sicura",
+                "content": "Abilitare la modalità Secure Extension per ricevere un prompt di conferma ogni volta che un’estensione tenta di eseguire un’azione sensibile."
+            },
+            "denshi": {
+                "title": "Denshi Finestra Stato",
+                "content": "Seanime Denshi ora ricorda la posizione e la dimensione della finestra, quindi riaprire l’applicazione ti riporta allo stesso layout desktop."
+            },
+            "bugFixes": {
+                "title": "Correzioni di bug",
+                "content": "Diversi bug sono stati fissati in questa versione, tra cui alcuni relativi al lettore integrato."
+            }
+        },
+        "3_9_0": {
+            "introTitle": "Cosa c’è di nuovo in 3.9.0?",
+            "introDesc": "Diamo un’occhiata alle più grandi aggiunte in questa release.",
+            "libmpvPlayer": {
+                "title": "Nuovo lettore integrato (Denshi)",
+                "content": "Denshi ora dispone di un lettore integrato basato su libmpv. Offre rendering accelerato dall’hardware direttamente nel viewport dell’app, un supporto codec e sottotitoli impeccabile e supporta le opzioni e gli shader mpv.conf."
+            },
+            "torrentStreaming": {
+                "title": "Più veloce Torrent Streaming",
+                "content": "Lo streaming via torrent si avvia fino al 20% più rapidamente, in base alla disponibilità dei seeder. L’avanzamento dei download è più preciso e la selezione dei pacchetti è stata corretta."
+            },
+            "debridStreaming": {
+                "title": "Streaming debrid più veloce",
+                "content": "Il lancio di streaming debrid è ora fino a 5 secondi più veloce per i flussi cache."
+            },
+            "bugFixes": {
+                "title": "Correzioni di bug",
+                "content": "Diversi bug sono stati risolti in questa versione, tra cui il monitoraggio dei progressi per MPV/IINA, i problemi di proxy delle immagini manga e l’Electron di Seanime Denshi è stato aggiornato a 42.4.0."
+            }
+        },
+        "3_10_0": {
+            "introTitle": "Cosa c’è di nuovo in 3.10.0?",
+            "introDesc": "Diamo un’occhiata alle più grandi aggiunte in questa release.",
+            "mangaSourceRefresh": {
+                "title": "Manga Fonte Refresh",
+                "content": "L’aggiornamento delle fonti manga è migliorato. Puoi aggiornare le fonti salvate, assegnarne ai manga che ne sono privi o rivalutarle tutte."
+            },
+            "torrentAvailability": {
+                "title": "Torrent Disponibilità",
+                "content": "Abilita questo per mostrare i badge di disponibilità negli episodi recenti mancanti dalla tua libreria e in Continue Watching quando si utilizza torrent o Debrid streaming."
+            },
+            "onlineStreaming": {
+                "title": "Streaming online",
+                "content": "Lo streaming online può ora sottotitoli proxy, aggiornare la fonte stale URLs, e mantenere le scelte di provider, server, qualità, audio e sottotitoli più in modo affidabile."
+            },
+            "pluginTrayBadges": {
+                "title": "Vassoio plug-in",
+                "content": "Badge conta da plugin di vassoio ora sono mostrati sull’icona del vassoio principale anche quando il plugin non è pinned."
+            },
+            "mpvcoreLogs": {
+                "title": "Esporta i registri MpvCore",
+                "content": "Quando è abilitata la registrazione MpvCore è ora possibile esportare i suoi registri dalle impostazioni di Video Playback per i rapporti di bug più veloci."
+            },
+            "bugFixes": {
+                "title": "Correzioni di bug",
+                "content": "Questa versione fissa anche i sottotitoli in ritardo o mancanti in VideoCore, MPV/IINA, rilevamento dei container media e altro ancora."
+            }
+        }
+    }
+}
