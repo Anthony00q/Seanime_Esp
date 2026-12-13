@@ -81,14 +81,15 @@ function objectMembers(properties) {
     return result
 }
 
-function flatten(value, prefix = "", output = Object.create(null)) {
+function flatten(value, context, prefix = "", output = Object.create(null)) {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`Invalid object at ${prefix}`)
     for (const [key, child] of Object.entries(value)) {
         const fullKey = prefix ? `${prefix}.${key}` : key
         if (typeof child === "string") {
             if (!child.trim()) fail(`Empty translation: ${fullKey}`)
-            output[fullKey] = child
-        } else if (child && typeof child === "object" && !Array.isArray(child)) flatten(child, fullKey, output)
+            if (Object.hasOwn(output, fullKey)) fail(`${context}: catalog collision at ${fullKey}`)
+            else output[fullKey] = child
+        } else if (child && typeof child === "object" && !Array.isArray(child)) flatten(child, context, fullKey, output)
         else fail(`Non-string translation: ${fullKey}`)
     }
     return output
@@ -96,11 +97,20 @@ function flatten(value, prefix = "", output = Object.create(null)) {
 
 // These are documented literal templates/HTML, not messages to interpolate.
 // Keep this list explicit so new malformed ICU cannot silently bypass validation.
-const literals = new Set(readJson(path.join(localeRoot, "message-policy.json")).literalKeys)
+const policy = readJson(path.join(localeRoot, "message-policy.json"))
+const literals = new Set(policy.literalKeys)
+
+function technicalTokenPattern(token) {
+    const literal = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    // Allow prose punctuation, but distinguish a complete token from a prefix
+    // of a flag value, filter, or filename (e.g. --mute=yes vs --mute=yes-no).
+    return new RegExp(String.raw`(?<![\p{L}\p{N}_./|=<>!%+-])${literal}(?![\p{L}\p{N}_/|=<>!%+-]|\.[\p{L}\p{N}_])`, "gu")
+}
 
 function analyze(text, locale, key) {
     const variables = new Map()
     const selects = new Set()
+    const explicitPlurals = new Set()
     const cases = [{}]
     const intlLocale = registry[locale].intlLocale
     const formatter = new IntlMessageFormat(text, intlLocale)
@@ -120,7 +130,10 @@ function analyze(text, locale, key) {
                 for (const [selector, option] of Object.entries(element.options)) {
                     let witness
                     if (element.type === 5) witness = selector === "other" ? "__unmatched__" : selector
-                    else if (selector.startsWith("=")) witness = Number(selector.slice(1))
+                    else if (selector.startsWith("=")) {
+                        explicitPlurals.add(`${element.value} (${element.pluralType}) ${selector}`)
+                        witness = Number(selector.slice(1))
+                    }
                     else {
                         const rules = new Intl.PluralRules(intlLocale, { type: element.pluralType })
                         witness = [...Array(201).keys(), 0.5, 1.5, 1000000].find(number =>
@@ -145,7 +158,7 @@ function analyze(text, locale, key) {
             formatChecks++
         }
     }
-    return { variables, selects }
+    return { variables, selects, explicitPlurals }
 }
 
 const catalogs = Object.create(null)
@@ -201,7 +214,7 @@ for (const locale of languages) {
     for (const file of catalogFiles) {
         const relative = path.relative(path.join(localeRoot, locale), file).replaceAll("\\", "/")
         try {
-            const messages = flatten(readJson(file))
+            const messages = flatten(readJson(file), `${locale}/${relative}`)
             const filename = path.basename(file, ".json")
             if (relative === "features.json" && Object.keys(messages).some(key => key.startsWith("features."))) fail(`${locale}/${relative}: unexpected features wrapper`)
             if (relative.startsWith("modules/") && filename !== "toasts"
@@ -212,7 +225,9 @@ for (const locale of languages) {
             for (const [key, text] of Object.entries(messages)) {
                 if (Object.hasOwn(catalogs[locale], key)) fail(`${locale}:${key}: catalog collision`)
                 catalogs[locale][key] = text
-                signatures[locale][key] = literals.has(key) ? { variables: new Map(), selects: new Set() } : analyze(text, locale, key)
+                signatures[locale][key] = literals.has(key)
+                    ? { variables: new Map(), selects: new Set(), explicitPlurals: new Set() }
+                    : analyze(text, locale, key)
             }
         } catch (error) { fail(`${locale}/${relative}: ${error.message}`) }
     }
@@ -229,6 +244,34 @@ for (const locale of languages.filter(locale => locale !== "en")) {
         }
         if (english && translated && JSON.stringify([...english.selects].sort()) !== JSON.stringify([...translated.selects].sort())) {
             fail(`${locale}:${key}: ICU select options differ from English`)
+        }
+        if (english && translated) {
+            for (const branch of english.explicitPlurals) {
+                if (!translated.explicitPlurals.has(branch)) fail(`${locale}:${key}: missing explicit ICU plural branch ${branch} from English`)
+            }
+        }
+    }
+}
+
+// Only protect documented syntax. Translators can localize the prose around it.
+for (const [key, tokens] of Object.entries(policy.protectedTokens ?? {})) {
+    if (!Object.hasOwn(catalogs.en, key) || !Array.isArray(tokens) || !tokens.length
+        || tokens.some(token => typeof token !== "string" || !token.trim()) || new Set(tokens).size !== tokens.length) {
+        fail(`message-policy.json: invalid protected tokens for ${key}`)
+        continue
+    }
+    for (const token of tokens) {
+        const pattern = technicalTokenPattern(token)
+        const expected = [...catalogs.en[key].matchAll(pattern)].length
+        if (!expected) {
+            fail(`message-policy.json:${key}: protected token ${JSON.stringify(token)} not found in English`)
+            continue
+        }
+        for (const locale of languages.filter(locale => locale !== "en")) {
+            const text = catalogs[locale][key]
+            if (text !== undefined && [...text.matchAll(pattern)].length !== expected) {
+                fail(`${locale}:${key}: protected token ${JSON.stringify(token)} must appear ${expected} time(s)`)
+            }
         }
     }
 }
@@ -296,10 +339,10 @@ for (const file of files(path.join(root, "seanime-web/src"), /\.(ts|tsx)$/)) {
 
 const denshiRoot = path.join(root, "seanime-denshi/locales")
 compareLanguages(fs.readdirSync(denshiRoot).filter(file => file.endsWith(".json")).map(file => file.slice(0, -5)), languages, "Denshi catalogs")
-const nativeBase = Object.keys(flatten(readJson(path.join(denshiRoot, "en.json")))).sort()
+const nativeBase = Object.keys(flatten(readJson(path.join(denshiRoot, "en.json")), "Denshi en")).sort()
 for (const locale of languages) {
     try {
-        const native = Object.keys(flatten(readJson(path.join(denshiRoot, `${locale}.json`)))).sort()
+        const native = Object.keys(flatten(readJson(path.join(denshiRoot, `${locale}.json`)), `Denshi ${locale}`)).sort()
         if (JSON.stringify(native) !== JSON.stringify(nativeBase)) fail(`Denshi ${locale}: key parity failed`)
     } catch (error) { fail(`Denshi ${locale}: ${error.message}`) }
 }

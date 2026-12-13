@@ -5,6 +5,7 @@ import path from "node:path"
 import { spawnSync } from "node:child_process"
 import { beforeEach, afterEach, describe, expect, it } from "vitest"
 import { auditTranslations } from "../../../scripts/i18n-audit.mjs"
+import policy from "../message-policy.json"
 import { repo } from "./catalogs"
 import { generateNativeLocaleRegistry, readLocaleRegistry, checkNativeLocaleRegistry } from "../../../scripts/locale-registry.mjs"
 
@@ -13,6 +14,7 @@ const localeFile = (locale: string) => path.join(root, "seanime-web/src/locales"
 const indexFile = () => path.join(root, "seanime-web/src/locales/index.ts")
 const sourceFile = () => path.join(root, "seanime-web/src/component.tsx")
 const registryFile = () => path.join(root, "seanime-web/src/locales/registry.json")
+const policyFile = () => path.join(root, "seanime-web/src/locales/message-policy.json")
 const nativeRegistryFile = () => path.join(root, "seanime-denshi/src/main/locale-registry.generated.ts")
 const datesFile = () => path.join(root, "seanime-web/src/locales/date-locale.ts")
 const gridFile = () => path.join(root, "seanime-web/src/components/ui/datagrid/locales.ts")
@@ -55,8 +57,7 @@ beforeEach(() => {
         pt: { name: "Português", intlLocale: "pt-BR", htmlLang: "pt-BR" },
     }))
     regenerateNative()
-    write(path.join(root, "seanime-web/src/locales/message-policy.json"),
-        fs.readFileSync(path.join(repo, "seanime-web/src/locales/message-policy.json"), "utf8"))
+    write(policyFile(), JSON.stringify({ literalKeys: policy.literalKeys }))
     write(datesFile(), "const DATE_FNS_LOCALES = { en: enUS, es, pt: ptBR };")
     write(gridFile(), `const dateFnsLocales = { en: enUS, es, pt: ptBR, fr };
         export default { filters: { en: "Filters", es: "Filtros", pt: "Filtros", fr: "Filtres" } };`)
@@ -134,6 +135,19 @@ describe("fork auditor accepts valid input", () => {
         })
         expect(auditTranslations({ root }).errors).toEqual([])
     })
+    it("allows exact plural branches to be reordered or added in a locale", () => {
+        mutate("en", data => { data.common.count = "{count, plural, =0 {No items} =2 {Two items} one {# item} other {# items}}" })
+        mutate("es", data => { data.common.count = "{count, plural, =2 {Dos elementos} other {# elementos} =0 {Ningún elemento} =1 {Un elemento}}" })
+        mutate("pt", data => { data.common.count = "{count, plural, =0 {Nenhum item} =2 {Dois itens} other {# itens}}" })
+        expect(auditTranslations({ root }).errors).toEqual([])
+    })
+    it("allows localized prose around protected technical tokens", () => {
+        write(policyFile(), JSON.stringify({ literalKeys: [], protectedTokens: { "common.example": ["type=main|special", "increment=1", "--mute=yes"] } }))
+        mutate("en", data => { data.common.example = "Example: type=main|special, increment=1, --mute=yes." })
+        mutate("es", data => { data.common.example = "Usa --mute=yes e increment=1 (filtro: type=main|special)." })
+        mutate("pt", data => { data.common.example = "Ex.: increment=1; --mute=yes; type=main|special." })
+        expect(auditTranslations({ root }).errors).toEqual([])
+    })
     it.each(["2 as number", "(2 as number)!", "2 satisfies number"])("accepts numeric values wrapped in TypeScript: %s", value => {
         write(sourceFile(), translatorSource(`t("common.count", { count: ${value} });`))
         expect(auditTranslations({ root }).errors).toEqual([])
@@ -149,6 +163,13 @@ describe("fork auditor rejects deliberate defects", () => {
     it("detects collisions between catalogs", () => {
         write(path.join(path.dirname(localeFile("en")), "extra.json"), '{"common":{"greet":"Duplicate"}}')
         rejects("catalog collision")
+    })
+    it("detects flattened collisions within web and native catalogs", () => {
+        mutate("es", data => { data["common.greet"] = "Hola {name}" })
+        write(path.join(root, "seanime-denshi/locales/es.json"), '{"tray":{"quit":"Salir"},"tray.quit":"Cerrar"}')
+        const { errors } = auditTranslations({ root })
+        expect(errors).toContain("es/common.json: catalog collision at common.greet")
+        expect(errors).toContain("Denshi es: catalog collision at tray.quit")
     })
     it("detects missing keys and non-string leaves", () => {
         mutate("es", data => { delete data.common.greet; data.common.count = 7 })
@@ -191,6 +212,35 @@ describe("fork auditor rejects deliberate defects", () => {
     it("requires Portuguese zero plurals", () => {
         mutate("pt", data => { data.common.count = "{count, plural, one {# item} other {# items}}" })
         rejects("requires an explicit =0")
+    })
+    it("requires the exact plural branches from English on the same argument and plural type", () => {
+        addFixtureLocale("it", "it")
+        mutate("en", data => { data.common.count = "{count, plural, =0 {No items} =2 {Two items} other {# items}}" })
+        mutate("es", data => { data.common.count = "{count, plural, =0 {Ningún elemento} =2 {Dos elementos} other {# elementos}}" })
+        mutate("pt", data => { data.common.count = "{count, plural, =0 {Nenhum item} =2 {Dois itens} other {# itens}}" })
+        mutate("it", data => {
+            data.common.count = "{count, plural, =2 {Due elementi} other {# elementi}} {count, selectordinal, =0 {Zero} other {#}}"
+        })
+        expect(auditTranslations({ root }).errors).toEqual([
+            "it:common.count: missing explicit ICU plural branch count (cardinal) =0 from English",
+        ])
+    })
+    it.each([
+        ["type=main|special", "type=principale|special"],
+        ["increment=1", "increment=10"],
+        ["--mute=yes", "--mute=yes-no"],
+        ["--mute=yes", "–mute=yes"],
+        ["--mute=yes", "--mute=yesé"],
+    ])("rejects a protected token changed from %s to %s", (token, changed) => {
+        write(policyFile(), JSON.stringify({ literalKeys: [], protectedTokens: { "common.example": [token] } }))
+        for (const locale of ["en", "es", "pt"]) mutate(locale, data => {
+            data.common.example = `Example: ${locale === "es" ? changed : token}.`
+        })
+        rejects(`es:common.example: protected token ${JSON.stringify(token)}`)
+    })
+    it("rejects stale protected tokens in the English catalog", () => {
+        write(policyFile(), JSON.stringify({ literalKeys: [], protectedTokens: { "common.greet": ["--missing"] } }))
+        rejects('message-policy.json:common.greet: protected token "--missing" not found in English')
     })
     it("detects a catalog imported but omitted from its module array", () => {
         write(indexFile(), fs.readFileSync(indexFile(), "utf8").replace("[enCommon]", "[]"))

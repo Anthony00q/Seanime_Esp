@@ -53,6 +53,20 @@ describe("fork locale engine", () => {
         expect(params.error).toBeInstanceOf(Error)
         expect(warning).toHaveBeenCalledTimes(2)
     })
+
+    it("rejects duplicate effective keys inside the same catalog", async () => {
+        vi.resetModules()
+        vi.doMock("../fr/navigation.json", () => ({
+            default: { navigation: { home: "Accueil" }, "navigation.home": "En double" },
+        }))
+        try {
+            const { createTranslator: createWithDuplicate } = await import("../index")
+            expect(() => createWithDuplicate("fr")("navigation.home")).toThrow(/COLISIÓN DETECTADA:.*navigation\.home/)
+        } finally {
+            vi.doUnmock("../fr/navigation.json")
+            vi.resetModules()
+        }
+    })
 })
 
 describe.each([
