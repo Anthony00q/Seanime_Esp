@@ -218,19 +218,38 @@ func findOptionalCollectionListByStatus(libraryCollection *anime.LibraryCollecti
 }
 
 func TestNewLibraryCollectionSkipsEntriesWithoutMedia(t *testing.T) {
-	h := newAnimeTestWrapper(t)
-	list := h.animeCollection.MediaListCollection.Lists[0]
-	list.Entries = append([]*anilist.AnimeListEntry{nil, {ID: 1}}, list.Entries...)
+	const mediaID = 154587
+	media := &anilist.BaseAnime{ID: mediaID}
+	status := anilist.MediaListStatusCompleted
+	entry := &anilist.AnimeListEntry{ID: 2, Media: media, Status: &status}
+	collection := &anilist.AnimeCollection{
+		MediaListCollection: &anilist.AnimeCollection_MediaListCollection{
+			Lists: []*anilist.AnimeCollection_MediaListCollection_Lists{
+				{Status: &status, Entries: []*anilist.AnimeListEntry{nil, {ID: 1}, entry}},
+			},
+		},
+	}
 
-	require.NotPanics(t, func() {
-		h.animeCollection.GetListEntryFromAnimeId(154587)
-		h.animeCollection.FindAnime(154587)
-		require.NotContains(t, h.animeCollection.GetAllAnime(), (*anilist.BaseAnime)(nil))
-	})
-	require.NotNil(t, h.newLibraryCollection(t, anime.NewTestLocalFiles(anime.TestLocalFileGroup{
+	foundEntry, ok := collection.GetListEntryFromAnimeId(mediaID)
+	require.True(t, ok)
+	require.Same(t, entry, foundEntry)
+	foundMedia, ok := collection.FindAnime(mediaID)
+	require.True(t, ok)
+	require.Same(t, media, foundMedia)
+	require.Equal(t, []*anilist.BaseAnime{media}, collection.GetAllAnime())
+
+	localFiles := anime.NewTestLocalFiles(anime.TestLocalFileGroup{
 		LibraryPath:      "/Anime",
 		FilePathTemplate: "/Anime/Sousou no Frieren/[SubsPlease] Sousou no Frieren - %ep.mkv",
-		MediaID:          154587,
+		MediaID:          mediaID,
 		Episodes:         []anime.TestLocalFileEpisode{{Episode: 1, AniDBEpisode: "1", Type: anime.LocalFileTypeMain}},
-	})))
+	})
+	library, err := anime.NewLibraryCollection(t.Context(), &anime.NewLibraryCollectionOptions{
+		AnimeCollection: collection,
+		LocalFiles:      localFiles,
+	})
+	require.NoError(t, err)
+	entries := findCollectionListByStatus(t, library, status).Entries
+	require.Len(t, entries, 1)
+	require.Same(t, media, entries[0].Media)
 }

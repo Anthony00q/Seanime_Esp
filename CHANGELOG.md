@@ -4,10 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## v3.10.6
 
-- 🦺 Debrid streaming: Fixed HTTP streams hitting rate limits
-- 🦺 VideoCore: Reduced repeated requests when seeking quickly
-- 🦺 Server: Fixed path issues in media streaming and debrid downloads
-- 🦺 Plugins: Fixed crashes when plugins edit anime or manga collections #1011
+- 🦺 Streaming con Debrid: Se corrigieron los problemas con los límites de peticiones en streams HTTP
+- 🦺 VideoCore: Se redujeron las peticiones repetidas al adelantar o retroceder rápidamente
+- 🦺 Servidor: Se corrigieron problemas con las rutas en el streaming y las descargas de Debrid
+- 🦺 Plugins: Se corrigieron cierres inesperados al editar colecciones de anime o manga (#1011)
 
 ## v3.10.5
 
