@@ -8,6 +8,8 @@ All notable changes to this project will be documented in this file.
 - 🦺 VideoCore: Se redujeron las peticiones repetidas al adelantar o retroceder rápidamente
 - 🦺 Servidor: Se corrigieron problemas con las rutas en el streaming y las descargas de Debrid
 - 🦺 Plugins: Se corrigieron cierres inesperados al editar colecciones de anime o manga (#1011)
+- ⚡️ Seanime Esp (Idiomas): Añadidos el francés y el italiano a la interfaz web y a Seanime Denshi
+- 💄 Seanime Esp (Ajustes): Rediseñado el selector en Ajustes → App → Idioma. El botón Aplicar idioma cambia el idioma sin guardar los demás ajustes del servidor
 
 ## v3.10.5
 
