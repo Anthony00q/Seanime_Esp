@@ -2,7 +2,10 @@
 
 ¡Gracias por tu interés en traducir Seanime_Esp a tu idioma! 
 
-Los idiomas disponibles se definen en [`seanime-web/src/locales/registry.json`](seanime-web/src/locales/registry.json). Esta guía explica cómo agregar uno nuevo.
+Los idiomas disponibles se definen en [`seanime-web/src/locales/registry.json`](seanime-web/src/locales/registry.json).
+
+- **Si corriges un texto**, edita su valor en el catálogo del idioma correspondiente sin cambiar la clave ni sus parámetros. Sigue las directrices de abajo y la [verificación final](#verificación-final-antes-de-enviar-tu-aporte).
+- **Si añades un idioma**, sigue el [procedimiento completo](#cómo-agregar-un-nuevo-idioma-paso-a-paso) para integrarlo en la web y en Denshi.
 
 ---
 
@@ -89,7 +92,8 @@ El registro nativo generado se compila dentro de `dist/main/`: Denshi instalado 
 - El DataGrid usa sus propias etiquetas y su tabla de fechas en `seanime-web/src/components/ui/datagrid/locales.ts`. Para un idioma nuevo, añade aquí sus etiquetas y su locale de `date-fns`. Conserva el comportamiento de `lng` explícito; no hay una segunda lista de idiomas admitidos que editar.
 - El auditor y las suites generales web/nativas recorren el registro automáticamente. Conserva los casos lingüísticos específicos y añade los del nuevo idioma para plurales, fechas y títulos.
 - Para cifras visibles use `formatNumber()`; para fechas, `formatLocalized()` o `getDateFnsLocale().code` con `Intl`.
-- Para probar el idioma, ve a **Ajustes → App → Idioma**, selecciónalo y pulsa **Aplicar idioma**. Confirma la recarga de la página en web o el reinicio en Denshi. Comprueba que la interfaz cambia de idioma y que la preferencia se conserva al volver a abrirla. En Denshi, comprueba también el menú de la bandeja si está disponible.
+- Para probar el idioma, ve a **Ajustes → App → Idioma**, selecciónalo y pulsa **Aplicar idioma**. En el diálogo, confirma con **Recargar página** en web o **Reiniciar Seanime** en Denshi. Si cancelas, se conserva el idioma anterior. Aplicar el idioma no guarda los demás cambios pendientes en Ajustes.
+- Comprueba que la interfaz cambia de idioma y que la preferencia se conserva al volver a abrirla. En Denshi, comprueba también el menú de la bandeja si está disponible.
 
 ## Verificación Final antes de enviar tu aporte
 
