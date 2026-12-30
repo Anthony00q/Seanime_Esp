@@ -20,16 +20,16 @@
 <p align="center">
   <a href="https://github.com/5rahim/seanime">Proyecto Original</a> |
   <a href="https://seanime.app/docs">Documentación</a> |
-  <a href="https://github.com/Anthony00q/Seanime_Esp/releases">Última release</a> |
+  <a href="https://github.com/Anthony00q/Seanime_Esp/releases/latest">Última versión publicada</a> |
   <a href="https://seanime.app/docs/policies">Copyright</a>
 </p>
 
 <div align="center">
-  <a href="https://github.com/Anthony00q/Seanime_Esp/releases">
+  <a href="https://github.com/Anthony00q/Seanime_Esp/releases/latest">
     <img src="https://img.shields.io/github/v/release/Anthony00q/Seanime_Esp?style=flat-square&color=blue" alt="versión" />
   </a>
-  <a href="https://github.com/Anthony00q/Seanime_Esp">
-    <img src="https://img.shields.io/badge/Idiomas-ES%20%7C%20PT%20%7C%20EN-blue?style=flat-square" alt="idiomas soportados" />
+  <a href="./seanime-web/src/locales/registry.json">
+    <img src="https://img.shields.io/badge/Interfaz-multiling%C3%BCe-blue?style=flat-square" alt="Interfaz multilingüe" />
   </a>
 </div>
 
@@ -46,7 +46,7 @@ Si te gusta el proyecto, ¡deja una estrella en este y en el <a href="https://gi
 
 Este es un **fork multilingüe** del proyecto [Seanime](https://github.com/5rahim/seanime) creado por [5rahim](https://github.com/5rahim).
 
-**Objetivo:** Mantengo este fork para usar Seanime en español y compartir las traducciones con quien le sirvan. También incluye inglés y portugués. Lo llevo por mi cuenta e intento incorporar las novedades del proyecto original cuando puedo.
+**Objetivo:** Mantengo este fork para usar Seanime en español y compartir las traducciones con quien las necesite. También mantengo otros idiomas e incorporo las novedades del proyecto original cuando puedo.
 
 **Estructura de ramas:**
 - `main` → espejo puro del upstream (sin modificaciones)
@@ -83,36 +83,23 @@ Este es un **fork multilingüe** del proyecto [Seanime](https://github.com/5rahi
 
 ## 📥 Cómo Empezar (Instalación)
 
-1. Dirígete a la sección de [Releases](https://github.com/Anthony00q/Seanime_Esp/releases).
-2. Descarga Seanime Denshi (escritorio) o el servidor con interfaz web para tu sistema operativo y arquitectura.
-3. Instala la aplicación o descomprime el archivo y ejecútalo, según el formato descargado.
+Descarga el paquete para tu sistema operativo y arquitectura desde la [última versión publicada](https://github.com/Anthony00q/Seanime_Esp/releases/latest):
+
+- **Seanime Denshi** (`seanime-denshi-…`): aplicación de escritorio que incluye el servidor y la interfaz web. Instala o ejecuta el paquete para tu plataforma.
+- **Servidor Seanime** (`seanime-…`): descomprime el archivo, ejecuta el servidor y abre su interfaz en el navegador.
 
 ---
 
-## Arquitectura y Progreso de Traducción
+## 🌍 Idiomas y traducciones
 
-El proyecto original no tiene soporte nativo para múltiples idiomas (i18n), por lo que se implementó desde cero una robusta arquitectura de traducción basada en JSON.
+En **Ajustes → App → Idioma** puedes ver los idiomas disponibles en tu versión. Para cambiarlo, elige un idioma y pulsa **Aplicar idioma**. Confirma con **Recargar página** en la web o **Reiniciar Seanime** en Denshi. Este cambio es independiente del botón **Guardar** de los ajustes del servidor.
 
-### 🌍 Estado Actual
+El [registro de idiomas](seanime-web/src/locales/registry.json) indica qué idiomas están habilitados en el código actual. Los cambios de cada versión se recogen en el [changelog](CHANGELOG.md).
 
-El fork ofrece **amplia cobertura de la interfaz en español, inglés y portugués (código `pt`, variante brasileña)**. El idioma se selecciona desde Ajustes y se aplica después de confirmar la recarga de la interfaz o el reinicio de Denshi. La arquitectura modular permite incorporar nuevos idiomas siguiendo la guía de contribución. El mantenimiento busca mejorar la naturalidad de los textos y adaptar las novedades del proyecto original, sin garantizar una actualización inmediata tras cada lanzamiento upstream.
+Las traducciones del fork cubren las principales pantallas web, las fechas y los calendarios, y textos nativos de Denshi como el menú de la bandeja. Pueden quedar textos pendientes, y el contenido propio de las extensiones no se traduce automáticamente.
 
-> [!WARNING]
-> **Estado de verificación**: La traducción cubre la gran mayoría de la interfaz, pero **no todos los apartados han sido comprobados exhaustivamente** para descartar que el proceso de traducción haya introducido algún fallo, y pueden quedar pequeños textos sin traducir o con traducciones mejorables. Si encuentras algún error, texto suelto en inglés o comportamiento roto, por favor repórtalo en la sección de [Issues](https://github.com/Anthony00q/Seanime_Esp/issues).
-
-**Detalles Técnicos del Sistema:**
-- **Catálogos modulares** — Miles de keys de traducción en JSON, con validación de tipos y paridad entre idiomas.
-- **Mensajes del servidor** — Los toasts y errores HTTP se traducen en el frontend mediante adaptadores, sin introducir traducciones en Go. El fork también mantiene adaptaciones propias del updater.
-- **Fechas y Calendarios** — Formatos con locale dinámico y capitalización mediante `date-fns` y utilidades del fork.
-- **Textos centralizados** — Las traducciones se mantienen en catálogos; pueden quedar textos pendientes y el contenido personalizado de extensiones no se traduce automáticamente.
-- **Nuevos idiomas** — La guía [`Traducciones.md`](Traducciones.md) explica cómo añadir y validar un idioma.
-
-**Áreas y Componentes Traducidos:**
-La traducción abarca las principales áreas de la aplicación, entre ellas:
-- **Core Visual:** Navegación, Paleta de Comandos (Sea Command), Pantalla de Inicio, Descubrimiento y Asistente de Configuración.
-- **Consumo:** Reproductor de Video integral (Subtítulos, Chromecast, Anime4K), Lector de Manga interactivo y Watch Parties (Nakama).
-- **Gestión:** Configuraciones Avanzadas, Escáner de Biblioteca local, Explorador, Descargador Automático y Tienda de Extensiones.
-- **AniList y Metadatos:** Diccionario de géneros, formatos, estados, temporadas y tags, Seguimiento de Progreso y Listas offline.
+- **Reportar un problema:** abre un [issue](https://github.com/Anthony00q/Seanime_Esp/issues) e indica el idioma, la versión y la pantalla afectada.
+- **Contribuir:** consulta [Traducciones.md](Traducciones.md) para corregir textos o incorporar un idioma.
 
 ---
 
