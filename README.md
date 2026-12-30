@@ -38,7 +38,7 @@ Si te gusta el proyecto, ¡deja una estrella en este y en el <a href="https://gi
 </h5>
 
 > [!NOTE]
-> **El Seanime original está en modo de mantenimiento.** El desarrollo se centra ahora en [Caye](https://usecaye.com). Seanime seguirá recibiendo correcciones de errores críticos. Las versiones y las respuestas serán menos frecuentes.
+> El Seanime original ha entrado en modo de mantenimiento. Su creador está centrado ahora en [Caye](https://usecaye.com/), así que las actualizaciones del proyecto original se limitarán a corregir errores críticos. Por mi parte, seguiré manteniendo las traducciones de Seanime Esp e incorporando esas correcciones cuando pueda.
 
 ---
 
