@@ -1601,7 +1601,7 @@ function LibraryExplorerDeleteFileModal(props: LibraryExplorerDeleteFileModalPro
                             onClick={() => onOpenChange(false)}
                             disabled={isDeleting}
                         >
-                            {t("libraryExplorer.cancel")}
+                            {t("common.buttons.cancel")}
                         </Button>
                     </div>
                 </div>
@@ -1714,7 +1714,7 @@ function LibraryExplorerBulkDeleteModal(props: LibraryExplorerBulkDeleteModalPro
                             onClick={() => onOpenChange(false)}
                             disabled={isDeleting}
                         >
-                            {t("libraryExplorer.cancel")}
+                            {t("common.buttons.cancel")}
                         </Button>
                     </div>
                 </div>

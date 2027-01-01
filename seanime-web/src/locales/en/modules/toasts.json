@@ -14,6 +14,10 @@
       "updateProgressFailed": "Failed to update progress on AniList"
     },
     "playlist": {
+      "stopped": "Playlist stopped",
+      "missingEpisode": "Playlist stopped: episode not found",
+      "localPlaybackFailed": "Could not play local file",
+      "nakamaPlaybackFailed": "Could not play Nakama stream",
       "created": "Created",
       "updated": "Updated",
       "deleted": "Deleted",
@@ -40,7 +44,10 @@
       "downloadCancelled": "Download cancelled",
       "torrentDeleted": "Torrent deleted",
       "streamCancelled": "Stream cancelled",
-      "genericError": "Debrid: {error}"
+      "genericError": "Debrid: {error}",
+      "downloadHttpError": "Debrid download failed (HTTP {status, number})",
+      "downloadSizeError": "Debrid: expected {expected}, received {received}",
+      "downloadFileError": "Debrid download: {step, select, destination {could not create the destination folder} temporary {could not prepare temporary storage} request {request failed} write {could not write the temporary file} read {could not read the response} move {could not move the downloaded files} extract {could not extract the download} other {unknown error}}: {error}"
     },
     "download": {
       "filesDownloaded": "Files downloaded",
@@ -166,6 +173,7 @@
       "progressUpdated": "Progress updated"
     },
     "client": {
+      "serverError": "Server error: {error}",
       "featureDisabled": "Feature disabled",
       "anilistRateLimit": "Anilist rate limit",
       "anilistError": "AniList error: {error}",
@@ -185,6 +193,12 @@
       "genericError": "Plugin error: {error}"
     },
     "serverErrors": {
+      "invalidVerificationFormat": "Invalid verification code format",
+      "verificationUnavailable": "No verification pending",
+      "verificationWrongSession": "This verification code belongs to another session",
+      "verificationWrongExtension": "This verification code belongs to another extension",
+      "updateStageFailed": "Could not prepare the update: {error}",
+      "updateArchiveFailed": "Could not process the update archive: {error}",
       "validation": {
         "listEntryNotFound": "List entry not found",
         "anilistRateLimit": "AniList returned an error, probably due to a rate limit",
@@ -215,6 +229,9 @@
         "destinationNotLibrary": "The destination is not a library path"
       },
       "screenshots": {
+        "decodeFailed": "Could not read screenshot data: {error}",
+        "createDirectoryFailed": "Could not create the screenshot folder: {error}",
+        "writeFailed": "Could not save screenshot: {error}",
         "filenameMustNotContainPath": "The filename must not contain a path",
         "configureFolderFirst": "Configure a screenshot folder in settings first",
         "useConfiguredFolder": "Screenshots must be saved to the configured folder",

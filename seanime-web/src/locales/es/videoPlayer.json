@@ -295,7 +295,6 @@
     "menuAudio": "Audio",
     "menuVideo": "Video",
     "mpv": {
-      "cancel": "Cancelar",
       "shaders": "Shaders",
       "debanding": "Debanding",
       "writtenInMpvConfig": "Definido en la config de MPV",

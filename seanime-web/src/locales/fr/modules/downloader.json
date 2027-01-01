@@ -65,7 +65,6 @@
             "deleteProfile": "Supprimer le profil",
             "deleteProfileDesc": "Voulez-vous vraiment supprimer le profil \"{name}\"? Cette action ne peut pas être annulée.",
             "delete": "Supprimer",
-            "edit": "Modifier",
             "global": "À l ’ échelle mondiale",
             "conditions": "conditions"
         },

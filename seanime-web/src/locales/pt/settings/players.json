@@ -54,7 +54,6 @@
       "description": "Escolha como o anime é reproduzido neste dispositivo",
       "device": "Dispositivo:",
       "noExternalPlayerCustomSchemeSet": "Nenhum esquema personalizado de player externo configurado",
-      "add": "Adicionar",
       "seanimeDenshi": "Seanime Denshi",
       "useBuiltInPlayer": "Usar player integrado",
       "useBuiltInPlayerHelp": "Quando ativado, toda a reprodução de mídia usará o player integrado (sobrescreve as configurações abaixo)",

@@ -290,7 +290,7 @@ export function PluginDebugWindow({
                                 onClick={onClose}
                             />
                         </div>}
-                    >{t("pluginDebug.close")}</Tooltip>
+                    >{t("common.buttons.close")}</Tooltip>
                 </div>
             </div>
             <div className="flex flex-col gap-2 border-b border-[--border] px-3 py-2 sm:flex-row sm:items-center sm:justify-between">

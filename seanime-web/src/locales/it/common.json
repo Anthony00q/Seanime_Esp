@@ -32,6 +32,7 @@
             "openInExternalPlayer": "Apri nel player esterno"
         },
         "labels": {
+            "overview": "Riepilogo",
             "byAuthor": "Da {author}",
             "episodesCount": "{count, plural, one {# episodio} other {# episodi}}",
             "name": "Nome",
@@ -69,6 +70,7 @@
             "episodeNumber": "Episodio {number}",
             "specialEpisodeNumber": "Speciale {number}",
             "episodeNumberAndMore": "Episodio {number} e altri {count}",
+            "titleAndMore": "{title} e altri {count, number}",
             "episodeNumberLabel": "Numero dell’episodio",
             "ep": "Ep",
             "movie": "Film",

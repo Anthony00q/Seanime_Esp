@@ -1,5 +1,6 @@
 import { createTranslator } from "@/locales"
 import { getCurrentLocale } from "@/locales/config"
+import { getDateFnsLocale } from "@/locales/date-locale"
 
 const cache = new Map<string, string>()
 const MAX_CACHE_SIZE = 500
@@ -20,14 +21,24 @@ const MAX_CACHE_SIZE = 500
  *  "Special N"           → "Especial N"
  *  Everything else (movie titles, NC titles, etc.) → returned as-is
  */
-export function translateDisplayTitle(displayTitle: string | undefined | null): string {
+export function translateDisplayTitle(displayTitle: string | undefined | null, isMissingGroup = false): string {
     if (!displayTitle) return ""
-    const cacheKey = `${getCurrentLocale()}:${displayTitle}`
+    const cacheKey = `${getCurrentLocale()}:${isMissingGroup}:${displayTitle}`
     const cached = cache.get(cacheKey)
     if (cached !== undefined) return cached
 
     const t = createTranslator()
-    const normalize = (n: string) => String(parseInt(n, 10) || n)
+    const normalize = (n: string) => {
+        const fractionDigits = n.split(".")[1]?.length
+        if (fractionDigits) {
+            return new Intl.NumberFormat(getDateFnsLocale().code, {
+                useGrouping: false,
+                minimumFractionDigits: Math.min(fractionDigits, 20),
+                maximumFractionDigits: Math.min(fractionDigits, 20),
+            }).format(Number(n))
+        }
+        return String(parseInt(n, 10) || n)
+    }
 
     const store = (res: string) => {
         if (cache.size >= MAX_CACHE_SIZE) cache.clear()
@@ -36,19 +47,26 @@ export function translateDisplayTitle(displayTitle: string | undefined | null): 
     }
 
     // "Episode 6 & 4 more" → must be before generic Episode
-    const moreMatch = displayTitle.match(/^Episode (\d+) & (\d+) more$/)
+    const moreMatch = displayTitle.match(/^Episode (\d+(?:\.\d+)?) & (\d+) more$/)
     if (moreMatch) {
         return store(t("common.labels.episodeNumberAndMore", { number: normalize(moreMatch[1]), count: Number(moreMatch[2]) }))
     }
 
+    if (isMissingGroup) {
+        const group = displayTitle.match(/^(.+) & (\d+) more$/)
+        if (group) {
+            return store(t("common.labels.titleAndMore", { title: translateDisplayTitle(group[1]), count: Number(group[2]) }))
+        }
+    }
+
     // "Episode 7 - Title" defensivo (FilePreview y futuro-proof)
-    const epWithTitle = displayTitle.match(/^Episode (\d+)\s*-\s*(.+)$/)
+    const epWithTitle = displayTitle.match(/^Episode (\d+(?:\.\d+)?)\s*-\s*(.+)$/)
     if (epWithTitle) {
         return store(`${t("common.labels.episodeNumber", { number: normalize(epWithTitle[1]) })} - ${epWithTitle[2]}`)
     }
 
     // "Episode 7" → zero-pad normalizado "07" => "7"
-    const episodeMatch = displayTitle.match(/^Episode (\d+)$/)
+    const episodeMatch = displayTitle.match(/^Episode (\d+(?:\.\d+)?)$/)
     if (episodeMatch) {
         return store(t("common.labels.episodeNumber", { number: normalize(episodeMatch[1]) }))
     }

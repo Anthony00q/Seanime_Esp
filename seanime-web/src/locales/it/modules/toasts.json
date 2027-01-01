@@ -14,6 +14,10 @@
             "updateProgressFailed": "Non è riuscito ad aggiornare i progressi su AniList"
         },
         "playlist": {
+            "stopped": "Playlist interrotta",
+            "missingEpisode": "Playlist interrotta: episodio non trovato",
+            "localPlaybackFailed": "Impossibile riprodurre il file locale",
+            "nakamaPlaybackFailed": "Impossibile riprodurre lo stream di Nakama",
             "created": "Creato",
             "updated": "Aggiornato",
             "deleted": "Cancellato",
@@ -40,7 +44,10 @@
             "downloadCancelled": "Scarica cancellata",
             "torrentDeleted": "Torrent cancellato",
             "streamCancelled": "Cancellazione del flusso",
-            "genericError": "Debrid: {error}"
+            "genericError": "Debrid: {error}",
+            "downloadHttpError": "Download Debrid non riuscito (HTTP {status, number})",
+            "downloadSizeError": "Debrid: previsti {expected}, ricevuti {received}",
+            "downloadFileError": "Download Debrid: {step, select, destination {impossibile creare la cartella di destinazione} temporary {impossibile preparare lo spazio temporaneo} request {richiesta non riuscita} write {impossibile scrivere il file temporaneo} read {impossibile leggere la risposta} move {impossibile spostare i file scaricati} extract {impossibile estrarre i file scaricati} other {errore sconosciuto}}: {error}"
         },
         "download": {
             "filesDownloaded": "File scaricati",
@@ -166,6 +173,7 @@
             "progressUpdated": "Progressi aggiornati"
         },
         "client": {
+            "serverError": "Errore del server: {error}",
             "featureDisabled": "Caratteristica disabilitata",
             "anilistRateLimit": "Limite di velocità Anilist",
             "anilistError": "Errore AniList: {error}",
@@ -185,6 +193,12 @@
             "genericError": "Errore del plugin: {error}"
         },
         "serverErrors": {
+            "invalidVerificationFormat": "Formato del codice di verifica non valido",
+            "verificationUnavailable": "Nessuna verifica in attesa",
+            "verificationWrongSession": "Il codice appartiene a un’altra sessione",
+            "verificationWrongExtension": "Il codice appartiene a un’altra estensione",
+            "updateStageFailed": "Impossibile preparare l’aggiornamento: {error}",
+            "updateArchiveFailed": "Impossibile elaborare l’archivio di aggiornamento: {error}",
             "validation": {
                 "listEntryNotFound": "Elenco non trovato",
                 "anilistRateLimit": "AniList ha restituito un errore, probabilmente a causa di un limite di tasso",
@@ -215,6 +229,9 @@
                 "destinationNotLibrary": "La destinazione non è un percorso di biblioteca"
             },
             "screenshots": {
+                "decodeFailed": "Impossibile leggere i dati della cattura: {error}",
+                "createDirectoryFailed": "Impossibile creare la cartella delle catture: {error}",
+                "writeFailed": "Impossibile salvare la cattura: {error}",
                 "filenameMustNotContainPath": "Il nome del file non deve contenere un percorso",
                 "configureFolderFirst": "Configurare prima una cartella di screenshot nelle impostazioni",
                 "useConfiguredFolder": "Le immagini devono essere salvate nella cartella configurata",

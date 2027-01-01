@@ -1,4 +1,4 @@
-import { useServerMutation } from "@/api/client/requests"
+import { formatSeaError, useServerMutation } from "@/api/client/requests"
 import { Login_Variables } from "@/api/generated/endpoint.types"
 import { API_ENDPOINTS } from "@/api/generated/endpoints"
 import { Status } from "@/api/generated/types"
@@ -36,7 +36,7 @@ export function useLogin() {
             }
         },
         onError: async error => {
-            toast.error(error.message)
+            toast.error(formatSeaError(error.response?.data))
             router.push("/")
         },
     })

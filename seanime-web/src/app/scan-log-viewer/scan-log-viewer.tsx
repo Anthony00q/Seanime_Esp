@@ -295,7 +295,7 @@ export function ScanLogViewer({ content }: { content: string }) {
         <div className="space-y-0">
             <div className="flex gap-1 bg-gray-950 border-b border-[--border] p-1 rounded-t-lg sticky top-0 z-20">
                 {([
-                    { key: "overview", label: t("scanLogViewer.overview"), icon: BiInfoCircle },
+                    { key: "overview", label: t("common.labels.overview"), icon: BiInfoCircle },
                     { key: "parsing", label: t("scanLogViewer.parsedFiles"), icon: BiFile },
                     { key: "matcher", label: t("scanLogViewer.matcher"), icon: BiSearch },
                     { key: "hydrator", label: t("scanLogViewer.hydrator"), icon: RiFileSettingsFill },
@@ -385,11 +385,11 @@ function OverviewPanel({ stats, lines }: { stats: ScanStats; lines: ParsedLogLin
             <div className="space-y-2">
                 <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider">{t("scanLogViewer.pipeline")}</h3>
                 <div className="flex items-center gap-2 flex-wrap">
-                    <PipelineStep label={t("scanLogViewer.fileDiscovery")} detail={`${stats.totalFiles} ${t("scanLogViewer.files")}`} />
+                    <PipelineStep label={t("scanLogViewer.fileDiscovery")} detail={t("scanLogViewer.filesCount", { count: stats.totalFiles })} />
                     <BiChevronRight className="text-[--muted] text-lg flex-shrink-0" />
-                    <PipelineStep label={t("scanLogViewer.mediaFetch")} detail={`${stats.fetchedMediaCount} media (${stats.unknownMediaCount} new)`} />
+                    <PipelineStep label={t("scanLogViewer.mediaFetch")} detail={t("scanLogViewer.mediaFetchResult", { total: stats.fetchedMediaCount, newCount: stats.unknownMediaCount })} />
                     <BiChevronRight className="text-[--muted] text-lg flex-shrink-0" />
-                    <PipelineStep label={t("scanLogViewer.tokenIndex")} detail={`${stats.tokenIndexSize} tokens`} />
+                    <PipelineStep label={t("scanLogViewer.tokenIndex")} detail={t("scanLogViewer.tokenCount", { count: stats.tokenIndexSize })} />
                     <BiChevronRight className="text-[--muted] text-lg flex-shrink-0" />
                     <PipelineStep label={t("scanLogViewer.matcher")} detail={stats.matcherDuration || "—"} />
                     <BiChevronRight className="text-[--muted] text-lg flex-shrink-0" />
@@ -831,7 +831,7 @@ function MatcherLogLine({ line }: { line: ParsedLogLine }) {
                     )}
                     {isVariations && d.titleVariations && (
                         <span className="flex flex-wrap gap-1 items-center">
-                            <span className="text-gray-500 mr-0.5">Variations:</span>
+                            <span className="text-gray-500 mr-0.5">{t("scanLogViewer.titleVariants")}</span>
                             {(d.titleVariations as string[]).map((v: string, i: number) => (
                                 <span key={i} className="text-blue-200 px-1.5 py-0.5 rounded text-sm">{v}</span>
                             ))}
@@ -870,7 +870,7 @@ function MatcherLogLine({ line }: { line: ParsedLogLine }) {
                                     )
                                 })}
                             </div>
-                            <p className="text-sm font-semibold text-gray-400">Titles ({d.titles.length})</p>
+                            <p className="text-sm font-semibold text-gray-400">{t("scanLogViewer.titlesCount", { count: d.titles.length })}</p>
                             <div className="grid gap-1">
                                 {(d.titles as any[]).map((t: any, i: number) => (
                                     <div
@@ -1034,13 +1034,13 @@ function HydratorFileGroup({ group, onSelectFile, isExpanded, toggleExpanded }: 
                     {hr && (
                         <>
                             <Badge size="sm" intent={hr.type === "main" ? "success" : hr.type === "special" ? "info" : "info"}>
-                                {hr.type || "unknown"}
+                                {hr.type || t("common.messages.unknown")}
                             </Badge>
-                            <span className="text-sm text-gray-500">{`ep${hr.episode}`}{hr.aniDBEpisode && ` (${hr.aniDBEpisode})`}</span>
+                            <span className="text-sm text-gray-500">{t("common.labels.episodeNumber", { number: hr.episode })}{hr.aniDBEpisode && ` (${hr.aniDBEpisode})`}</span>
                         </>
                     )}
                     {group.hasError && <Badge size="sm" intent="alert">{t("scanLogViewer.issues")}</Badge>}
-                    {group.hasWarning && <Badge size="sm" intent="warning">warning</Badge>}
+                    {group.hasWarning && <Badge size="sm" intent="warning">{t("scanLogViewer.warning")}</Badge>}
                 </div>
             </button>
 
@@ -1066,6 +1066,7 @@ function HydratorFileGroup({ group, onSelectFile, isExpanded, toggleExpanded }: 
 }
 
 function HydratorLogLine({ line }: { line: ParsedLogLine }) {
+    const t = createTranslator()
     const [showDetail, setShowDetail] = useState(false)
     const d = line.raw
 
@@ -1084,12 +1085,12 @@ function HydratorLogLine({ line }: { line: ParsedLogLine }) {
                 <LevelDot level={line.level} />
                 <span className="break-all flex-1">
                     {d.message}
-                    {d.parsed && <> | Parsed: <span className="text-white">"{d.parsed.parsedEpisode || "?"}"</span></>}
-                    {d.hydrated && <> → <span className="text-white">Ep: {d.hydrated.episode}</span>
+                    {d.parsed && <> | <span className="text-white">{t("scanLogViewer.parsedEpisode", { episode: d.parsed.parsedEpisode || "?" })}</span></>}
+                    {d.hydrated && <> → <span className="text-white">{t("common.labels.episodeNumber", { number: d.hydrated.episode })}</span>
                         <span className="text-white">(AniDB: {d.hydrated.aniDBEpisode || "—"})</span></>}
                     {d.mediaTreeAnalysis?.normalized !== undefined && (
-                        d.mediaTreeAnalysis.normalized ? <span className="text-green-400"> [normalized]</span> :
-                            <span className="text-orange-400"> [not normalized]</span>
+                        d.mediaTreeAnalysis.normalized ? <span className="text-green-400"> [{t("scanLogViewer.normalized")}]</span> :
+                            <span className="text-orange-400"> [{t("scanLogViewer.notNormalized")}]</span>
                     )}
                     {d.mediaTreeAnalysis?.error && <span className="text-red-400"> ⚠ {d.mediaTreeAnalysis.error}</span>}
                 </span>
@@ -1139,7 +1140,7 @@ function IssuesPanel({ lines, searchQuery, setSearchQuery }: { lines: ParsedLogL
                     placeholder={t("scanLogViewer.searchIssues")}
                     className="max-w-md"
                 />
-                <span className="text-sm text-gray-500">{filtered.length} issues</span>
+                <span className="text-sm text-gray-500">{t("issueReport.issuesCount", { count: filtered.length })}</span>
             </div>
 
             {filtered.length === 0 && (

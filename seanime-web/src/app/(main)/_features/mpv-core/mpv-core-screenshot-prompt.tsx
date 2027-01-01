@@ -8,6 +8,7 @@ import React from "react"
 import { toast } from "sonner"
 import { mc_overlayFeedback, mc_pendingScreenshotAtom, mc_screenshotPromptOpenAtom } from "./mpv-core.atoms"
 import { createTranslator } from "@/locales"
+import { isAxiosError } from "axios"
 
 interface MpvCoreScreenshotDirPromptProps {
     isFullscreen: boolean
@@ -58,7 +59,7 @@ export function MpvCoreScreenshotDirPrompt({ isFullscreen, containerElement }: M
         }
         catch (error) {
             console.error("Failed to setup screenshot folder:", error)
-            toast.error(error instanceof Error ? error.message : t("videoPlayer.mpv.screenshotFolderFailed"))
+            if (!isAxiosError(error)) toast.error(t("videoPlayer.mpv.screenshotFolderFailed"))
             return false
         }
     }

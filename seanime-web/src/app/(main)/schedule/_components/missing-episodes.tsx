@@ -62,7 +62,7 @@ export function MissingEpisodes({ isLoading, data }: {
                                             topTitle={episode.baseAnime?.title?.userPreferred}
                                             spoilerMode="replace"
                                             spoilerActive={spoilerActive}
-                                            title={translateDisplayTitle(episode.displayTitle)}
+                                            title={translateDisplayTitle(episode.displayTitle, episode.isMissingGroup)}
                                             meta={episode.episodeMetadata?.airDate ?? undefined}
                                             actionIcon={hasTorrentProvider ? <HiDownload className="opacity-50" /> : null}
                                             isInvalid={episode.isInvalid}
@@ -127,7 +127,7 @@ export function MissingEpisodes({ isLoading, data }: {
                                                             topTitle={episode.baseAnime?.title?.userPreferred}
                                                             spoilerMode="replace"
                                                             spoilerActive={spoilerActive}
-                                                            title={translateDisplayTitle(episode.displayTitle)}
+                                                            title={translateDisplayTitle(episode.displayTitle, episode.isMissingGroup)}
                                                             meta={episode.episodeMetadata?.airDate ?? undefined}
                                                             actionIcon={hasTorrentProvider ? <AiOutlineDownload /> : null}
                                                             isInvalid={episode.isInvalid}

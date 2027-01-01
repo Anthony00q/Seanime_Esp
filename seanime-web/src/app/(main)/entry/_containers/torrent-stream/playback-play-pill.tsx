@@ -11,6 +11,7 @@ import { clientIdAtom } from "@/app/websocket-provider"
 import { ConfirmationDialog, useConfirmationDialog } from "@/components/shared/confirmation-dialog"
 import { cn } from "@/components/ui/core/styling"
 import { Spinner } from "@/components/ui/loading-spinner"
+import { translateStreamCandidateStatus, translateStreamMessage } from "@/lib/helpers/stream-messages"
 import { WSEvents } from "@/lib/server/ws-events"
 import { atom } from "jotai"
 import { useAtom, useAtomValue, useSetAtom } from "jotai/react"
@@ -249,7 +250,7 @@ export function PlaybackPlayPill({ isNativePlayerComponent, show }: {
                 if (data.status === "failed") {
                     setDebridState(null)
                     setAutoSelectState(null)
-                    toast.error(data.message)
+                    toast.error(translateStreamMessage(data.message))
                     setShowMediaPlayerLoading(false)
                     return
                 }
@@ -289,7 +290,7 @@ export function PlaybackPlayPill({ isNativePlayerComponent, show }: {
                 if (data.status === "failed") {
                     setDebridState(null)
                     setAutoSelectState(null)
-                    toast.error(data.message)
+                    toast.error(translateStreamMessage(data.message))
                     setShowMediaPlayerLoading(false)
                     return
                 }
@@ -405,7 +406,8 @@ export function PlaybackPlayPill({ isNativePlayerComponent, show }: {
         }
     }, [loadingState, torrentBeingLoaded, t])
 
-    const currentStepDetail = autoSelectState?.stepDetail || debridState?.message || loadingStateStr || ""
+    const debridMessage = translateStreamMessage(debridState?.message ?? "")
+    const currentStepDetail = translateStreamMessage(autoSelectState?.stepDetail ?? "") || debridMessage || loadingStateStr || ""
 
     if (!showFloatingPill) return null
 
@@ -503,7 +505,7 @@ export function PlaybackPlayPill({ isNativePlayerComponent, show }: {
                                         {autoSelectState?.mediaTitle || debridState?.torrentName || tr("entry.torrentStream.activeStreaming")}
                                     </h3>
                                     <p className="text-[11px] text-[--muted] mt-0.5">
-                                        {autoSelectState ? tr("entry.torrentStream.episodeLabel", { number: autoSelectState.episode }) : (debridState?.message || tr("entry.torrentStream.loading"))}
+                                        {autoSelectState ? tr("entry.torrentStream.episodeLabel", { number: autoSelectState.episode }) : (debridMessage || tr("entry.torrentStream.loading"))}
                                     </p>
                                 </div>
                                 <div className="flex items-center gap-1 flex-shrink-0">
@@ -528,7 +530,7 @@ export function PlaybackPlayPill({ isNativePlayerComponent, show }: {
                             {currentStepDetail && !isTorrentLoaded && (
                                 <div className="flex items-center gap-2 bg-gray-950/40 border border-[--border] px-3 py-2.5 rounded-xl text-xs">
                                     <Spinner className="size-3.5 text-[--brand] flex-shrink-0" />
-                                    <span className="text-[--foreground]/90 font-medium truncate flex-1">
+                                    <span className="text-[--foreground]/90 font-medium min-w-0 flex-1 break-words">
                                         {currentStepDetail}
                                     </span>
                                 </div>
@@ -571,7 +573,7 @@ export function PlaybackPlayPill({ isNativePlayerComponent, show }: {
                                                                 isSelected && "bg-green-950 text-[--green] ",
                                                             )}
                                                         >
-                                                            {cand.status}
+                                                            {translateStreamCandidateStatus(cand.status)}
                                                         </span>}
                                                     </div>
                                                 </div>

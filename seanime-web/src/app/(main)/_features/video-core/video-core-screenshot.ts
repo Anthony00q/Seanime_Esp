@@ -9,6 +9,7 @@ import { atom, useAtomValue, useSetAtom } from "jotai"
 import React from "react"
 import { toast } from "sonner"
 import { createTranslator } from "@/locales"
+import { isAxiosError } from "axios"
 import { vc_anime4kOption } from "./video-core-anime-4k"
 
 export const vc_screenshotPromptOpenAtom = atom(false)
@@ -75,7 +76,7 @@ export function useVideoCoreScreenshot() {
         catch (error) {
             console.error("Failed to save screenshot:", error)
             showOverlayFeedback({ message: t("videoPlayer.overlay.screenshotFailed") })
-            toast.error(t("mpv.toast.saveScreenshotFailed"))
+            if (!isAxiosError(error)) toast.error(t("mpv.toast.saveScreenshotFailed"))
 
             // Reprompt the screenshot dir when saving fails
             setPendingScreenshot({ blob, isAnime4K })

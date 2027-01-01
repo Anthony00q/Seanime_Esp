@@ -21,6 +21,7 @@ export interface MessageParams {
     "common.labels.episodesCount": { "count": number }
     "common.labels.minutesLeft": { "min": string | number }
     "common.labels.specialEpisodeNumber": { "number": string | number }
+    "common.labels.titleAndMore": { "count": number; "title": string | number }
     "common.messages.itemNotFoundWithType": { "itemType": string | number }
     "common.placeholders.example": { "value": string | number }
     "customSources.errorLoading": { "provider": string | number }
@@ -78,7 +79,10 @@ export interface MessageParams {
     "home.toolbar.resolve.hidden": { "count": string | number }
     "home.toolbar.resolve.unmatched": { "count": string | number }
     "issueReport.eventCount": { "count": number }
+    "issueReport.issuesCount": { "count": number }
+    "issueReport.labelWithCount": { "count": number; "label": string | number }
     "issueReport.screenshotCount": { "count": number }
+    "issueReport.screenshotNumber": { "number": number }
     "libraryExplorer.animeSeries": { "count": number }
     "libraryExplorer.applyingChangesSkippingInvalid": { "skipped": string | number; "valid": string | number }
     "libraryExplorer.deleteFilesCount": { "count": string | number }
@@ -138,6 +142,10 @@ export interface MessageParams {
     "progressTracking.remainingEpisodes": { "count": string | number }
     "scanLogViewer.filesCount": { "count": number }
     "scanLogViewer.matchedStatus": { "score": string | number }
+    "scanLogViewer.mediaFetchResult": { "newCount": number; "total": number }
+    "scanLogViewer.parsedEpisode": { "episode": string | number }
+    "scanLogViewer.titlesCount": { "count": number }
+    "scanLogViewer.tokenCount": { "count": number }
     "scanSummaries.notMatched": { "count": number }
     "scanSummaries.successfullyScanned": { "count": string | number }
     "schedule.episodeNumber": { "number": string | number }
@@ -149,6 +157,15 @@ export interface MessageParams {
     "settings.locale.restartDescription": { "language": string | number }
     "settings.manga.overwriteAllSources": { "provider": string | number }
     "settings.mediaPlayer.defaultSocket": { "default": string | number }
+    "streamMessages.addFailed": { "error": string | number }
+    "streamMessages.analyzeFailed": { "error": string | number }
+    "streamMessages.cannotStream": { "error": string | number }
+    "streamMessages.downloadProgress": { "progress": number }
+    "streamMessages.hlsError": { "error": string | number }
+    "streamMessages.queryProvider": { "episode": string | number; "provider": string | number; "resolution": string | number }
+    "streamMessages.selectFailed": { "error": string | number }
+    "streamMessages.sendFailed": { "error": string | number }
+    "streamMessages.streamUrlFailed": { "error": string | number }
     "sync.unsavedMediaAnimeOnly": { "animeCount": string | number }
     "sync.unsavedMediaBoth": { "animeCount": string | number; "mangaCount": string | number }
     "sync.unsavedMediaMangaOnly": { "mangaCount": string | number }
@@ -156,13 +173,22 @@ export interface MessageParams {
     "toast.anilist.rateLimited": { "seconds": string | number }
     "toast.client.anilistError": { "error": string | number }
     "toast.client.error": { "error": string | number }
+    "toast.client.serverError": { "error": string | number }
+    "toast.debrid.downloadFileError": { "error": string | number; "step": string | boolean }
+    "toast.debrid.downloadHttpError": { "status": number }
+    "toast.debrid.downloadSizeError": { "expected": string | number; "received": string | number }
     "toast.debrid.genericError": { "error": string | number }
     "toast.extensions.toggle": { "state": string | boolean }
     "toast.plugin.genericError": { "error": string | number }
     "toast.serverErrors.download.failedToUpdate": { "error": string | number }
     "toast.serverErrors.download.failedToUpdateStatus": { "status": string | number }
     "toast.serverErrors.download.invalidDownloadUrl": { "error": string | number }
+    "toast.serverErrors.screenshots.createDirectoryFailed": { "error": string | number }
+    "toast.serverErrors.screenshots.decodeFailed": { "error": string | number }
     "toast.serverErrors.screenshots.openDirectoryFailed": { "error": string | number }
+    "toast.serverErrors.screenshots.writeFailed": { "error": string | number }
+    "toast.serverErrors.updateArchiveFailed": { "error": string | number }
+    "toast.serverErrors.updateStageFailed": { "error": string | number }
     "toast.status.cpuProfileDownloaded": { "duration": string | number }
     "toast.status.failedToCopyLogs": { "error": string | number }
     "toast.status.failedToDownloadProfile": { "profileType": string | number }

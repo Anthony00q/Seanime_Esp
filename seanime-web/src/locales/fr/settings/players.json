@@ -54,7 +54,6 @@
             "description": "Choisissez comment l’anime est joué sur cet appareil",
             "device": "Appareil :",
             "noExternalPlayerCustomSchemeSet": "Aucun schéma d’URL personnalisé pour le lecteur externe",
-            "add": "Ajouter",
             "seanimeDenshi": "Seanime Denshi",
             "useBuiltInPlayer": "Utiliser un lecteur intégré",
             "useBuiltInPlayerHelp": "Une fois activé, toutes les lectures multimédias utiliseront le lecteur intégré (surmonte les paramètres ci-dessous)",

@@ -33,10 +33,16 @@ describe.each([
     it("translates actual backend titles with isolated per-locale caches", () => {
         setCurrentLocale(locale)
         expect(translateDisplayTitle("Episode 07")).toBe(episode)
+        expect(translateDisplayTitle("Episode 7.50")).toBe(
+            `${episode}${locale === "en" ? "." : ","}50`,
+        )
         expect(translateDisplayTitle("Episode 7 & 2 more")).toBe(more)
         expect(translateDisplayTitle("Special 2 - Title")).toBe(special)
         expect(translateDisplayTitle(null)).toBe("")
         expect(translateDisplayTitle("Movie Title")).toBe("Movie Title")
+        expect(translateDisplayTitle("Movie Title & 2 more", true))
+            .toBe(createTranslator()("common.labels.titleAndMore", { title: "Movie Title", count: 2 }))
+        expect(translateDisplayTitle("Movie Title & 2 more")).toBe("Movie Title & 2 more")
     })
     it("keeps the fork volume feedback localized without altering upstream options", () => {
         setCurrentLocale(locale)

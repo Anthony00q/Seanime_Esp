@@ -1,33 +1,29 @@
 {
     "status": {
-        "current": "Guardare",
-        "repeating": "Rewatching",
-        "planning": "Pianificazione",
-        "paused": "Paused",
+        "current": "In visione",
+        "repeating": "Rewatch / rilettura",
+        "planning": "In programma",
+        "paused": "In pausa",
         "completed": "Completato",
-        "dropped": "Goccia",
+        "dropped": "Abbandonato",
         "currentManga": "Lettura",
-        "currentlyWatching": "Attualmente guardando",
+        "currentlyWatching": "In visione",
         "currentlyReading": "In lettura",
         "continueReading": "Continua a leggere",
         "startReading": "Inizia a leggere",
-        "rewatch": "Guardati",
-        "rewatchPlural": "Rewatch",
-        "reread": "Ripeto",
-        "rereadPlural": "Rereads",
         "allLists": "Tutti gli elenchi",
         "lists": "Elenco",
         "all": "Tutti",
-        "showOnlyUnwatched": "Mostra solo inosservato"
+        "showOnlyUnwatched": "Solo non visti"
     },
     "listTitles": {
-        "current": "Guardare",
+        "current": "In visione",
         "currentManga": "Lettura",
-        "repeating": "Ripetizione",
-        "planning": "Pianificazione",
-        "paused": "Paused",
-        "completed": "Completato",
-        "dropped": "Goccia"
+        "repeating": "Rewatch e riletture",
+        "planning": "In programma",
+        "paused": "In pausa",
+        "completed": "Completati",
+        "dropped": "Abbandonati"
     },
     "serverStatus": {
         "featureDisabled": "Caratteristica disabilitata"
@@ -40,13 +36,13 @@
     "ui": {
         "datePicker": {
             "selectDate": "Seleziona una data",
-            "clear": "Libero"
+            "clear": "Cancella"
         }
     },
     "mediaCard": {
         "preview": "Anteprima",
         "addToPlaylist": "Aggiungi alla playlist",
-        "openPage": "Pagina iniziale",
+        "openPage": "Apri pagina",
         "continue": "Continua",
         "watch": "Guarda"
     },
@@ -70,6 +66,10 @@
         "oops": "Ops!"
     },
     "issueReport": {
+        "serverLogs": "Log del server",
+        "labelWithCount": "{label} ({count, number})",
+        "screenshotNumber": "Screenshot {number, number}",
+        "issuesCount": "{count, plural, one {# problema} other {# problemi}}",
         "eventCount": "{count, plural, one {# evento} other {# eventi}}",
         "screenshotCount": "{count, plural, one {# screenshot} other {# screenshot}}",
         "failedToSaveReportBrowser": "Non riuscito a salvare il rapporto sullo storage del browser",
@@ -77,7 +77,7 @@
         "decompressingReport": "Rapporto decomprimente...",
         "reportLoaded": "Rapporto carico",
         "failedToDecompressReport": "Non è riuscito a decomprimere il rapporto",
-        "failedToParseReport": "Non è stato possibile esaminare la relazione",
+        "failedToParseReport": "Errore di lettura del report",
         "clearedReport": "Relazione cancellata",
         "failedToStartDomRecording": "Non è possibile avviare la registrazione DOM",
         "unableToCaptureScreenshot": "Incapace di catturare screenshot",
@@ -86,8 +86,8 @@
         "failedToGenerateDownloadToken": "Non genera token download",
         "describeIssue": "Descrivi il problema che stai vivendo...",
         "loadingSavedReport": "Caricamento del rapporto salvato...",
-        "dropReportFile": "File del rapporto di goccia",
-        "title": "Bollettino",
+        "dropReportFile": "Trascina il file del report",
+        "title": "Segnalazione",
         "loadAnotherFile": "Carica un altro file",
         "loadReportFile": "File del rapporto di carico",
         "clearReport": "Rapporto chiaro",
@@ -105,11 +105,11 @@
         "recording": "Registrazione",
         "events": "Eventi",
         "clicks": "Clics",
-        "network": "Rete di rete",
+        "network": "Rete",
         "console": "Console",
-        "queries": "Quesiti",
+        "queries": "Query",
         "navigations": "Navigazione",
-        "screenshots": "Proiezioni",
+        "screenshots": "Screenshot",
         "serverStatus": "Stato del server",
         "unlockedLocalFiles": "File locali sbloccati",
         "searchEvents": "Cerca eventi...",
@@ -141,10 +141,6 @@
         "firstEarliest": "Primo: primo",
         "scanLog": "Accedi",
         "includeLibraryScannerLogs": "Includere i registri dello scanner della libreria",
-        "startRecording": "Iniziare la registrazione",
-        "screenshot": "Schermata",
-        "response": "Risposta",
-        "fullScreenshot": "Schermo completo",
         "recorderTitle": "Registratore di numeri",
         "cancelRecording": "Annulla registrazione",
         "stopAndSaveRecording": "Interrompi e salva",

@@ -173,7 +173,7 @@ export function PlaybackSettings() {
                                 size="sm"
                                 onClick={() => setTab("external-player-link")}
                             >
-                                {t("settings.playback.add")}
+                                {t("common.buttons.add")}
                             </Button>
                         </div>
                     }

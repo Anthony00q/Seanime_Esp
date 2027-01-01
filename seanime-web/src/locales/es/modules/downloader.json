@@ -65,7 +65,6 @@
       "deleteProfile": "Eliminar perfil",
       "deleteProfileDesc": "¿Estás seguro de que quieres eliminar el perfil \"{name}\"? Esta acción no se puede deshacer.",
       "delete": "Eliminar",
-      "edit": "Editar",
       "global": "Global",
       "conditions": "condiciones"
     },

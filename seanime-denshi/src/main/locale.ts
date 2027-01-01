@@ -7,7 +7,7 @@ export { denshiLocales, type DenshiLocale } from "./locale-registry.generated"
 
 type DenshiStrings = {
     tray: { toggleVisibility: string; removeFromDock: string; quit: string }
-    error: { title: string; uncaughtException: string; checkLogs: string; mpvCoreStartFailed: string }
+    error: { title: string; uncaughtException: string; checkLogs: string; mpvCoreStartFailed: string; updateDownloadPending: string }
     logging: { restartNow: string; later: string; restartRequired: string; restartMessage: string }
     startup: { starting: string }
 }

@@ -1,5 +1,5 @@
 import { getServerBaseUrl } from "@/api/client/server-url"
-import { Anime_Entry } from "@/api/generated/types"
+import { Anime_Entry, Onlinestream_Episode } from "@/api/generated/types"
 import {
     useGetOnlineStreamEpisodeList,
     useGetOnlineStreamEpisodeSource,
@@ -53,6 +53,9 @@ import { Popover, PopoverProps } from "@/components/ui/popover"
 import { Select } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { logger, useLatestFunction } from "@/lib/helpers/debug"
+import { translateDisplayTitle } from "@/lib/helpers/display-title"
+import { translateServerApiError } from "@/lib/helpers/server-error"
+import { translateStreamMessage } from "@/lib/helpers/stream-messages"
 import { usePathname, useRouter, useSearchParams } from "@/lib/navigation"
 import { useWindowSize } from "@uidotdev/usehooks"
 import { AxiosError } from "axios"
@@ -73,6 +76,18 @@ import { PluginEpisodeGridItemMenuItems } from "../../_features/plugin/actions/p
 import { createTranslator } from "@/locales"
 
 const tr = createTranslator()
+
+function formatOnlinePlaybackError(message: unknown) {
+    if (typeof message !== "string" || !message) return null
+    return translateServerApiError(message) ?? translateStreamMessage(message)
+}
+
+function formatOnlineEpisodeTitle(episode: Onlinestream_Episode) {
+    const { title, metadata, description } = episode
+    // The server emits this exact title for split episodes without hydrated metadata.
+    if (!metadata && !description && title && /^Episode \d+\.\d+$/.test(title)) return translateDisplayTitle(title)
+    return title
+}
 
 type OnlinestreamPageProps = {
     animeEntry?: Anime_Entry
@@ -970,8 +985,8 @@ export function OnlinestreamPage({ animeEntry, animeEntryLoading, hideBackButton
                                             disableRestoreFromContinuity: !!nakamaStatus?.currentWatchPartySession,
                                         } : null,
                                         playbackError: isErrorEpisodeSource
-                                            ? (errorEpisodeSource as AxiosError<{ error: string }>)?.response?.data?.error ?? null
-                                            : playbackError,
+                                            ? formatOnlinePlaybackError((errorEpisodeSource as AxiosError<{ error: string }>)?.response?.data?.error)
+                                            : formatOnlinePlaybackError(playbackError),
                                         loadingState: !url ? tr("onlinestream.loadingStream") : null,
                                     }}
                                     inline
@@ -988,7 +1003,7 @@ export function OnlinestreamPage({ animeEntry, animeEntryLoading, hideBackButton
                                     onHlsFatalError={(err) => onFatalError(`HLS error: ${err.error.message}`)}
                                     onTerminateStream={() => {
                                         setUrl(null)
-                                        setPlaybackError("Stream terminated")
+                                        setPlaybackError(tr("streamMessages.terminated"))
                                     }}
                                 />
                             </div>
@@ -1007,13 +1022,16 @@ export function OnlinestreamPage({ animeEntry, animeEntryLoading, hideBackButton
                                 className="space-y-3"
                             >
                                 {episodes?.filter(Boolean)?.sort((a, b) => a!.number - b!.number)?.map((episode, idx) => {
+                                    const episodeTitle = formatOnlineEpisodeTitle(episode)
+                                    const title = media.format === "MOVIE" ? tr("onlinestream.completeMovie")
+                                        : tr("common.labels.episodeNumber", { number: episode.number })
                                     return (
                                         <EpisodeGridItem
                                             key={idx + (episode.title || "") + episode.number}
                                             id={`episode-${String(episode.number)}`}
                                             onClick={() => setSelectedEpisodeNumber(episode.number)}
-                                                    title={media.format === "MOVIE" ? tr("onlinestream.completeMovie") : `${tr("entry.episode")} ${episode.number}`}
-                                            episodeTitle={episode.title}
+                                            title={title}
+                                            episodeTitle={episodeTitle}
                                             description={episode.description ?? undefined}
                                             image={episode.image}
                                             media={media}
@@ -1027,9 +1045,9 @@ export function OnlinestreamPage({ animeEntry, animeEntryLoading, hideBackButton
                                             progressNumber={episode.number}
                                             action={<>
                                                 <MediaEpisodeInfoModal
-                                            title={media.format === "MOVIE" ? tr("onlinestream.completeMovie") : `${tr("entry.episode")} ${episode.number}`}
+                                                    title={title}
                                                     image={episode?.image}
-                                                    episodeTitle={episode.title}
+                                                    episodeTitle={episodeTitle}
                                                     summary={episode?.description}
                                                 />
 
@@ -1046,7 +1064,7 @@ export function OnlinestreamPage({ animeEntry, animeEntryLoading, hideBackButton
                                 episodes={episodes?.map(ep => ({
                                     id: String(ep.number),
                                     number: ep.number,
-                                    title: ep.title,
+                                    title: formatOnlineEpisodeTitle(ep),
                                     isFiller: ep.isFiller,
                                 })) || []}
                                 currentEpisodeNumber={currentEpisodeNumber}

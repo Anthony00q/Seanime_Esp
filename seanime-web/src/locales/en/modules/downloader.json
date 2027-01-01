@@ -65,7 +65,6 @@
       "deleteProfile": "Delete profile",
       "deleteProfileDesc": "Are you sure you want to delete the profile \"{name}\"? This action cannot be undone.",
       "delete": "Delete",
-      "edit": "Edit",
       "global": "Global",
       "conditions": "conditions"
     },

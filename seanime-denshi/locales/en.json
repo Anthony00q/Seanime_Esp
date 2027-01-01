@@ -8,7 +8,8 @@
     "title": "An error occurred",
     "uncaughtException": "Uncaught Exception",
     "checkLogs": "Check the logs for more details.",
-    "mpvCoreStartFailed": "Seanime Denshi could not start MpvCore"
+    "mpvCoreStartFailed": "Seanime Denshi could not start MpvCore",
+    "updateDownloadPending": "The update is downloading. Wait for it to finish."
   },
   "logging": {
     "restartNow": "Restart now",

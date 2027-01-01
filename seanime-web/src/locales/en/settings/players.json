@@ -54,7 +54,6 @@
       "description": "Choose how anime is played on this device",
       "device": "Device:",
       "noExternalPlayerCustomSchemeSet": "No external player custom scheme set",
-      "add": "Add",
       "seanimeDenshi": "Seanime Denshi",
       "useBuiltInPlayer": "Use built-in player",
       "useBuiltInPlayerHelp": "When enabled, all media playback will use the built-in player (overrides settings below)",

@@ -286,7 +286,7 @@ export function MpvCorePreferencesModal(props: {
                                         intent="gray-outline"
                                         onClick={() => setOpen(false)}
                                     >
-                                        {t("videoPlayer.mpv.cancel")}
+                                        {t("common.buttons.cancel")}
                                     </Button>
                                     <Button
                                         intent="primary"
@@ -339,7 +339,7 @@ export function MpvCorePreferencesModal(props: {
                             <div className="flex items-center justify-between pt-6">
                                 <Button intent="gray-outline" onClick={handleReset}>{t("videoPlayer.resetAll")}</Button>
                                 <div className="flex gap-2">
-                                    <Button intent="gray-outline" onClick={() => setOpen(false)}>{t("videoPlayer.mpv.cancel")}</Button>
+                                    <Button intent="gray-outline" onClick={() => setOpen(false)}>{t("common.buttons.cancel")}</Button>
                                     <Button intent="primary" onClick={handleSave} disabled={!!skipPatternError}>{t("videoPlayer.settingsMenu.save")}</Button>
                                 </div>
                             </div>
@@ -396,7 +396,7 @@ export function MpvCorePreferencesModal(props: {
                         <div className="flex items-center justify-between pt-6">
                             <Button intent="gray-outline" onClick={handleReset}>{t("videoPlayer.resetAll")}</Button>
                             <div className="flex gap-2">
-                                <Button intent="gray-outline" onClick={() => setOpen(false)}>{t("videoPlayer.mpv.cancel")}</Button>
+                                <Button intent="gray-outline" onClick={() => setOpen(false)}>{t("common.buttons.cancel")}</Button>
                                 <Button intent="primary" onClick={handleSave} disabled={!!skipPatternError}>{t("videoPlayer.settingsMenu.save")}</Button>
                             </div>
                         </div>

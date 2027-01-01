@@ -7,6 +7,7 @@ import { useSetAtom } from "jotai/react"
 import React from "react"
 import { toast } from "sonner"
 import { createTranslator } from "@/locales"
+import { isAxiosError } from "axios"
 import { vc_containerElement, vc_isFullscreen } from "./video-core-atoms"
 
 const t = createTranslator()
@@ -62,7 +63,7 @@ export function VideoCoreScreenshotDirPrompt() {
                     base64Data,
                 })
 
-                showOverlayFeedback({ message: "Screenshot saved", type: "message" })
+                showOverlayFeedback({ message: t("videoPlayer.overlay.screenshotSaved"), type: "message" })
                 setPendingScreenshot(null)
             }
             toast.success(t("mpv.toast.screenshotFolderSaved"))
@@ -70,7 +71,7 @@ export function VideoCoreScreenshotDirPrompt() {
         }
         catch (error) {
             console.error("Failed to setup screenshot folder:", error)
-            toast.error(error instanceof Error ? error.message : t("mpv.toast.screenshotFolderFailed"))
+            if (!isAxiosError(error)) toast.error(t("mpv.toast.screenshotFolderFailed"))
             return false
         }
     }

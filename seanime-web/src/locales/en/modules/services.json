@@ -66,6 +66,7 @@
     "scoreAvg": "Score Avg {score}"
   },
   "manga": {
+    "addingChaptersToDownloadQueue": "Adding chapters to the queue…",
     "chaptersAddedToDownloadQueue": "Chapters added to download queue"
   },
   "sync": {
@@ -131,7 +132,6 @@
   "pluginDebug": {
     "copy": "Copy",
     "clear": "Clear",
-    "close": "Close",
     "searchLogs": "Search logs...",
     "noLogs": "No logs"
   },

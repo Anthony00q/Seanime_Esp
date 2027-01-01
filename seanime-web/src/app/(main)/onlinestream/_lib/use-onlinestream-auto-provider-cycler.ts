@@ -109,8 +109,9 @@ export function useOnlinestreamAutoProviderCycler(props: UseOnlinestreamAutoProv
         log.warning("No working provider found", reason)
         setTrialState(null)
         setUrl(null)
-        setPlaybackError("No working providers found")
-        toast.error(t("onlinestream.noWorkingProviders"))
+        const message = t("onlinestream.noWorkingProviders")
+        setPlaybackError(message)
+        toast.error(message)
     })
 
     const goToNextProvider = useLatestFunction((reason: string) => {
@@ -157,7 +158,7 @@ export function useOnlinestreamAutoProviderCycler(props: UseOnlinestreamAutoProv
     const tryAllProviders = useLatestFunction(() => {
         if (!mediaId) return
         if (!availableProviders.length) {
-            toast.warning(dubbed ? "No dubbed providers available" : "No providers available")
+            toast.warning(dubbed ? t("streamMessages.noDubbedProviders") : t("streamMessages.noProviders"))
             return
         }
 

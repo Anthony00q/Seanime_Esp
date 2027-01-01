@@ -7,6 +7,7 @@ import { AppLayoutStack } from "@/components/ui/app-layout"
 import { Button } from "@/components/ui/button"
 import { LoadingSpinner, Spinner } from "@/components/ui/loading-spinner"
 import { Modal } from "@/components/ui/modal"
+import { canCancelDebridDownload, translateStreamMessage } from "@/lib/helpers/stream-messages"
 import { createTranslator } from "@/locales"
 import { WSEvents } from "@/lib/server/ws-events"
 import { atom } from "jotai"
@@ -53,7 +54,7 @@ export function DebridStreamOverlay() {
                 }
                 if (data.status === "failed") {
                     setState(null)
-                    toast.error(data.message)
+                    toast.error(translateStreamMessage(data.message))
                     setShowMediaPlayerLoading(false)
                     return
                 }
@@ -116,6 +117,9 @@ export function DebridStreamOverlay() {
         </>
     )
 
+    const streamMessage = translateStreamMessage(state.message)
+    const canCancelDownload = canCancelDebridDownload(state, isCancelling)
+
     return (
         <>
 
@@ -132,7 +136,7 @@ export function DebridStreamOverlay() {
                                     {t("entry.debridStream.awaitingStreamMessage")}
                                 </p>
                                 <p className="text-[--muted] text-sm">
-                                    {state?.message}
+                                    {streamMessage}
                                 </p>
                             </div>
                             <Spinner className="size-5" />
@@ -164,7 +168,7 @@ export function DebridStreamOverlay() {
                         </p>
 
                         <LoadingSpinner
-                            title={state?.message}
+                            title={streamMessage}
                         />
                     </div>
 
@@ -172,7 +176,7 @@ export function DebridStreamOverlay() {
                         <Button
                             onClick={() => confirmCancelStream.open()}
                             intent="alert-basic"
-                            disabled={isCancelling || state?.status !== "downloading" || state?.message === "Downloading torrent..."}
+                            disabled={!canCancelDownload}
                             size="sm"
                         >
                             {t("entry.debridStream.cancelStream")}
@@ -180,7 +184,7 @@ export function DebridStreamOverlay() {
                         <Button
                             onClick={() => confirmCancelAndRemoveTorrent.open()}
                             intent="alert-basic"
-                            disabled={isCancelling || state?.status !== "downloading" || state?.message === "Downloading torrent..."}
+                            disabled={!canCancelDownload}
                             size="sm"
                         >
                             {t("entry.debridStream.cancelAndRemoveTorrent")}

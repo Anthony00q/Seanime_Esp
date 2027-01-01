@@ -305,7 +305,7 @@ export function SeaCommandTorrentMagnet() {
                                     setInput("/magnet ")
                                 }}
                             >
-                                {t("seaCommand.cancel")}
+                                {t("common.buttons.cancel")}
                             </CommandItem>
                         </CommandGroup>
                     )}

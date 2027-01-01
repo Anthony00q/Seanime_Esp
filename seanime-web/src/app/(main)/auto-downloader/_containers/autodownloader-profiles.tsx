@@ -141,7 +141,7 @@ function ProfileItem({ profile, onEdit }: { profile: Anime_AutoDownloaderProfile
                         leftIcon={<BiPencil />}
                         onClick={onEdit}
                     >
-                        {t("autoDownloader.profiles.edit")}
+                        {t("common.buttons.edit")}
                     </Button>
                     <IconButton
                         intent="alert-basic"

@@ -14,6 +14,10 @@
             "updateProgressFailed": "Impossible de mettre à jour les progrès sur AniList"
         },
         "playlist": {
+            "stopped": "Playlist arrêtée",
+            "missingEpisode": "Playlist arrêtée : épisode introuvable",
+            "localPlaybackFailed": "Impossible de lire le fichier local",
+            "nakamaPlaybackFailed": "Impossible de lire le flux Nakama",
             "created": "Créé",
             "updated": "Mise à jour",
             "deleted": "Supprimé",
@@ -40,7 +44,10 @@
             "downloadCancelled": "Télécharger annulé",
             "torrentDeleted": "Torrent supprimé",
             "streamCancelled": "Stream annulé",
-            "genericError": "Debrid : {error}"
+            "genericError": "Debrid : {error}",
+            "downloadHttpError": "Échec du téléchargement Debrid (HTTP {status, number})",
+            "downloadSizeError": "Debrid : {expected} attendus, {received} reçus",
+            "downloadFileError": "Téléchargement Debrid : {step, select, destination {création du dossier de destination impossible} temporary {préparation du stockage temporaire impossible} request {échec de la requête} write {écriture du fichier temporaire impossible} read {lecture de la réponse impossible} move {déplacement des fichiers téléchargés impossible} extract {extraction du téléchargement impossible} other {erreur inconnue}} : {error}"
         },
         "download": {
             "filesDownloaded": "Fichiers téléchargés",
@@ -166,6 +173,7 @@
             "progressUpdated": "Progrès réalisés"
         },
         "client": {
+            "serverError": "Erreur du serveur : {error}",
             "featureDisabled": "Fonction désactivée",
             "anilistRateLimit": "Anilist limite de taux",
             "anilistError": "Erreur AniList : {error}",
@@ -185,6 +193,12 @@
             "genericError": "Erreur de greffon : {error}"
         },
         "serverErrors": {
+            "invalidVerificationFormat": "Format du code de vérification invalide",
+            "verificationUnavailable": "Aucune vérification en attente",
+            "verificationWrongSession": "Ce code appartient à une autre session",
+            "verificationWrongExtension": "Ce code appartient à une autre extension",
+            "updateStageFailed": "Impossible de préparer la mise à jour : {error}",
+            "updateArchiveFailed": "Impossible de traiter l’archive de mise à jour : {error}",
             "validation": {
                 "listEntryNotFound": "Entrée de la liste non trouvée",
                 "anilistRateLimit": "AniList a renvoyé une erreur, probablement en raison d’une limite de taux",
@@ -215,6 +229,9 @@
                 "destinationNotLibrary": "La destination n’est pas un chemin de bibliothèque"
             },
             "screenshots": {
+                "decodeFailed": "Impossible de lire les données de la capture : {error}",
+                "createDirectoryFailed": "Impossible de créer le dossier des captures : {error}",
+                "writeFailed": "Impossible d’enregistrer la capture : {error}",
                 "filenameMustNotContainPath": "Le nom du fichier ne doit pas contenir de chemin",
                 "configureFolderFirst": "Configurer d’abord un dossier de capture d’écran dans les paramètres",
                 "useConfiguredFolder": "Les captures d’écran doivent être enregistrées dans le dossier configuré",

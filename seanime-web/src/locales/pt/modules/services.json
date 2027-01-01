@@ -66,7 +66,8 @@
     "scoreAvg": "Média: {score}"
   },
   "manga": {
-    "chaptersAddedToDownloadQueue": "Capítulos adicionados à fila de download"
+    "addingChaptersToDownloadQueue": "Adicionando capítulos à fila…",
+    "chaptersAddedToDownloadQueue": "Capítulos na fila de download"
   },
   "sync": {
     "localChangesIgnored": "Alterações locais ignoradas",
@@ -131,7 +132,6 @@
   "pluginDebug": {
     "copy": "Copiar",
     "clear": "Limpar",
-    "close": "Fechar",
     "searchLogs": "Buscar logs...",
     "noLogs": "Sem logs"
   },

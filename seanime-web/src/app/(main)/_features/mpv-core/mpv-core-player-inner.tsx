@@ -1577,7 +1577,7 @@ function MpvCorePlayerContent(props: MpvCorePlayerContentProps) {
                     base64Data,
                 })
 
-                showMessage(`Screenshot saved to ${screenshotDir}`, "message", 4000)
+                showMessage(t("videoPlayer.mpv.screenshotSaved", { path: screenshotDir }), "message", 4000)
             }
             catch (error) {
                 console.error("Failed to save screenshot:", error)

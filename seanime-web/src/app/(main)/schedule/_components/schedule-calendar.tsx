@@ -341,7 +341,7 @@ function MobileDayItem({ day, calendarParams }: MobileDayItemProps) {
     const localDay = parseISO(day.date)
     const dayName = capitalizeFirst(format(localDay, "EEEE", { locale: getDateFnsLocale() }))
     const dayNumber = day.date.split("-")?.pop()?.replace(/^0/, "")
-    const monthDay = capitalizeFirst(format(localDay, "MMM d", { locale: getDateFnsLocale() }))
+    const monthDay = capitalizeFirst(new Intl.DateTimeFormat(getDateFnsLocale().code, { month: "short", day: "numeric" }).format(localDay))
 
     return (
         <div className="p-4" data-schedule-calendar-mobile-list-day-item>
@@ -483,7 +483,7 @@ function CalendarDayModal({ day, open, onOpenChange }: CalendarDayModalProps) {
         <Modal
             open={open}
             onOpenChange={onOpenChange}
-            title={capitalizeFirst(format(localDay, "EEEE, MMMM d, yyyy", { locale: getDateFnsLocale() }))}
+            title={capitalizeFirst(format(localDay, "PPPP", { locale: getDateFnsLocale() }))}
             description={hasEvents
                 ? `${day.events.length} ${day.events.length !== 1 ? t("schedule.scheduledEpisodes") : t("schedule.scheduledEpisode")}`
                 : t("schedule.noScheduledEpisodesForThisDay")}

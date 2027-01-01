@@ -5,7 +5,7 @@ const t = createTranslator()
 /**
  * Mapa de strings de error del backend Go → key de traducción.
  * El backend devuelve `err.Error()` literal (internal/handlers/response.go), de ahí el match exacto.
- * Mantener en sincronía con `locales/{es,en,pt}/modules/toasts.json`.
+ * Mantener en sincronía con `modules/toasts.json` de los idiomas registrados.
  * Espejo de `SERVER_TOAST_MAP` (server-toast.ts) para la ruta de errores HTTP.
  */
 const SERVER_ERROR_MAP: Readonly<Record<string, TranslationKeyWithoutParams>> = {
@@ -81,6 +81,10 @@ const SERVER_ERROR_MAP: Readonly<Record<string, TranslationKeyWithoutParams>> = 
     "invalid version string": "toast.serverErrors.download.invalidVersionString",
     "verification code expired": "toast.serverErrors.download.verificationCodeExpired",
     "invalid verification code": "toast.serverErrors.download.invalidVerificationCode",
+    "invalid verification format": "toast.serverErrors.invalidVerificationFormat",
+    "no pending verification found": "toast.serverErrors.verificationUnavailable",
+    "verification code does not belong to this client session": "toast.serverErrors.verificationWrongSession",
+    "verification code does not match the requested extension": "toast.serverErrors.verificationWrongExtension",
     "failed to download multiple files": "toast.serverErrors.download.failedMultiple",
 
     // Nakama (internal/handlers/nakama.go)
@@ -115,6 +119,20 @@ function translateDynamicServerError(err: string): string | null {
         const error = err.slice("invalid download URL:".length).trim()
         return t("toast.serverErrors.download.invalidDownloadUrl", { error })
     }
+    for (const [prefix, key] of [
+        ["failed to decode base64 data: ", "toast.serverErrors.screenshots.decodeFailed"],
+        ["failed to create directory: ", "toast.serverErrors.screenshots.createDirectoryFailed"],
+        ["failed to write file: ", "toast.serverErrors.screenshots.writeFailed"],
+        ["failed to create update staging directory: ", "toast.serverErrors.updateStageFailed"],
+        ["failed to create extract directory: ", "toast.serverErrors.updateStageFailed"],
+        ["failed to create zip file: ", "toast.serverErrors.updateArchiveFailed"],
+        ["failed to write zip file: ", "toast.serverErrors.updateArchiveFailed"],
+        ["failed to finalize zip file: ", "toast.serverErrors.updateArchiveFailed"],
+        ["failed to validate update archive: ", "toast.serverErrors.updateArchiveFailed"],
+        ["failed to extract zip: ", "toast.serverErrors.updateArchiveFailed"],
+    ] as const) {
+        if (err.startsWith(prefix)) return t(key, { error: err.slice(prefix.length) })
+    }
     return null
 }
 
@@ -126,14 +144,11 @@ export function translateServerApiError(err: string): string | null {
     const trimmed = err.trim()
     if (!trimmed) return null
 
-    const dynamic = translateDynamicServerError(trimmed)
-    if (dynamic) return dynamic
-
     const key = SERVER_ERROR_MAP[trimmed]
     if (typeof key === "string") {
         const result = t(key)
         // Si la key no existe, t() devuelve la propia key → fallback silencioso al inglés.
         return result === key ? null : result
     }
-    return null
+    return translateDynamicServerError(trimmed)
 }

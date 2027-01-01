@@ -161,10 +161,10 @@
             "mustBeAbsolutePath": "Deve essere un percorso assoluto"
         },
         "keybindings": {
-            "seekForwardFine": "Cercare in avanti (Fine)",
-            "seekBackwardFine": "Cercare indietro (Fine)",
-            "seekForward": "Cercare",
-            "seekBackward": "Cercare indietro",
+            "seekForwardFine": "Avanti (preciso)",
+            "seekBackwardFine": "Indietro (preciso)",
+            "seekForward": "Avanti",
+            "seekBackward": "Indietro",
             "increaseSpeed": "Aumenta la velocità",
             "decreaseSpeed": "Ridurre la velocità",
             "nextChapter": "Capitolo successivo",
@@ -180,7 +180,7 @@
             "volumeDown": "Volume Giù",
             "mute": "Mute",
             "cycleAudio": "Ciclo audio",
-            "displayCharacters": "Personaggi di visualizzazione",
+            "displayCharacters": "Mostra personaggi",
             "statsForNerds": "Stats per Nerds",
             "valueLabels": {
                 "seconds": "Secondo",
@@ -295,7 +295,6 @@
         "menuAudio": "Audio",
         "menuVideo": "Video",
         "mpv": {
-            "cancel": "Annulla",
             "shaders": "Shaders",
             "debanding": "Rimozione",
             "writtenInMpvConfig": "Scritto in configurazione MPV",

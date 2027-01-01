@@ -51,6 +51,7 @@ import { useServerStatus } from "../../_hooks/use-server-status"
 import { useVideoCoreScreenshot } from "./video-core-screenshot"
 import { clampVolumeBoost, formatVolumeBoost, VOLUME_BOOST_STEP } from "@/app/(main)/_features/media-core/media-core-volume-boost"
 import { createTranslator } from "@/locales"
+import { getDateFnsLocale } from "@/locales/date-locale"
 
 const t = createTranslator()
 
@@ -185,6 +186,10 @@ export function VideoCorePreferencesModal({ isWebPlayer }: { isWebPlayer: boolea
     const serverStatus = useServerStatus()
     const mediaPlayerSettings = serverStatus?.settings?.mediaPlayer
     const translateProvider = mediaPlayerSettings?.vcTranslateProvider || "google"
+    const languageNames = React.useMemo(() => {
+        if (typeof Intl.DisplayNames !== "function") return undefined
+        return new Intl.DisplayNames(getDateFnsLocale().code, { type: "language", style: "short", fallback: "none" })
+    }, [])
     const translationFormRef = useRef<UseFormReturn<any>>(null)
 
     const [settings, setSettings] = useAtom(vc_settings)
@@ -852,7 +857,7 @@ export function VideoCorePreferencesModal({ isWebPlayer }: { isWebPlayer: boolea
                                                     { value: "he", label: "Hebrew" },
                                                     { value: "th", label: "Thai" },
                                                     { value: "vi", label: "Vietnamese" },
-                                                ]}
+                                                ].map(option => ({ ...option, label: languageNames?.of(option.value) ?? option.label }))}
                                                 contentClass="z-[999]"
                                                 help={t("videoPlayer.translation.targetLanguageHelp")}
                                             />

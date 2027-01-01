@@ -1182,7 +1182,8 @@ app.whenReady().then(async () => {
     catch (error) {
         const message = error instanceof Error ? error.message : String(error)
         logger.app.error("Failed to initialize MpvCore", formatError(error))
-        dialog.showErrorBox(getErrorStrings().mpvCoreStartFailed, message)
+        const errorStrings = getErrorStrings()
+        dialog.showErrorBox(errorStrings.mpvCoreStartFailed, `${errorStrings.checkLogs}\n\n${message}`)
         app.quit()
         return
     }
@@ -1261,7 +1262,7 @@ app.whenReady().then(async () => {
                 logger.updater.info("Install requested before download completed; starting download")
                 // Trigger download if not already downloaded
                 await autoUpdater.checkForUpdatesAndNotify()
-                throw new Error("Update download initiated. Please wait for download to complete.")
+                throw new Error(getErrorStrings().updateDownloadPending)
             }
             logger.updater.info("Installing update")
             autoUpdater.quitAndInstall(false, true)

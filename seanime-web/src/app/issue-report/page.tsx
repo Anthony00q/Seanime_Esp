@@ -645,16 +645,16 @@ function ReportViewer({ report }: { report: ExtendedReport }) {
     const hasWsLogs = !!report.websocketLogs && report.websocketLogs.length > 0
 
     const tabs: { key: Phase; label: string; icon: React.ComponentType<any>; show?: boolean; accent?: boolean }[] = [
-        { key: "overview", label: "Overview", icon: BiInfoCircle },
-        { key: "replay", label: "Session Replay", icon: BiPlay, show: hasReplay, accent: true },
-        { key: "timeline", label: "Timeline", icon: BiNavigation },
-        { key: "network", label: `Network (${stats.networkCount})`, icon: LuGlobe as any },
-        { key: "console", label: `Console (${stats.consoleCount})`, icon: LuAppWindow as any },
-        { key: "clicks", label: `Clicks (${stats.clickCount})`, icon: FiMousePointer as any },
-        { key: "websocket", label: `WebSocket (${stats.websocketCount})`, icon: BiWifi, show: hasWsLogs },
-        { key: "server", label: "Server Logs", icon: LuTerminal as any },
-        { key: "screenshots", label: `Screenshots (${stats.screenshotCount})`, icon: BiImage, show: hasScreenshots },
-        { key: "scanlogs", label: "Scan Logs", icon: BiFile, show: hasScanLogs },
+        { key: "overview", label: t("common.labels.overview"), icon: BiInfoCircle },
+        { key: "replay", label: t("issueReport.sessionReplay"), icon: BiPlay, show: hasReplay, accent: true },
+        { key: "timeline", label: t("issueReport.timeline"), icon: BiNavigation },
+        { key: "network", label: t("issueReport.labelWithCount", { label: t("issueReport.network"), count: stats.networkCount }), icon: LuGlobe as any },
+        { key: "console", label: t("issueReport.labelWithCount", { label: t("issueReport.console"), count: stats.consoleCount }), icon: LuAppWindow as any },
+        { key: "clicks", label: t("issueReport.labelWithCount", { label: t("issueReport.clicks"), count: stats.clickCount }), icon: FiMousePointer as any },
+        { key: "websocket", label: t("issueReport.labelWithCount", { label: "WebSocket", count: stats.websocketCount }), icon: BiWifi, show: hasWsLogs },
+        { key: "server", label: t("issueReport.serverLogs"), icon: LuTerminal as any },
+        { key: "screenshots", label: t("issueReport.labelWithCount", { label: t("issueReport.screenshots"), count: stats.screenshotCount }), icon: BiImage, show: hasScreenshots },
+        { key: "scanlogs", label: t("issueReport.scanLogs"), icon: BiFile, show: hasScanLogs },
     ]
 
     return (
@@ -1455,9 +1455,9 @@ function ScreenshotsPanel({ screenshots }: { screenshots: Screenshot[] }) {
                             selectedIndex === i ? "border-indigo-500" : "border-[--border]",
                         )}
                     >
-                        <img src={ss.data} alt={ss.caption || `Screenshot ${i + 1}`} className="w-full h-[160px] object-cover" />
+                        <img src={ss.data} alt={ss.caption || t("issueReport.screenshotNumber", { number: i + 1 })} className="w-full h-[160px] object-cover" />
                         <div className="p-3 space-y-1">
-                            <p className="text-sm text-gray-300 font-medium">{ss.caption || `Screenshot ${i + 1}`}</p>
+                            <p className="text-sm text-gray-300 font-medium">{ss.caption || t("issueReport.screenshotNumber", { number: i + 1 })}</p>
                             <p className="text-xs text-gray-500">{ss.timestamp ? format(parseISO(ss.timestamp), "HH:mm:ss") : "—"}</p>
                             <p className="text-xs text-gray-600 truncate">{ss.pageUrl}</p>
                         </div>

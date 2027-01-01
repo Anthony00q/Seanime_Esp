@@ -32,6 +32,7 @@
       "openInExternalPlayer": "Abrir mídia no reprodutor externo"
     },
     "labels": {
+      "overview": "Resumo",
       "byAuthor": "Por {author}",
       "episodesCount": "{count, plural, =0 {# episódios} one {# episódio} other {# episódios}}",
       "name": "Nome",
@@ -69,6 +70,7 @@
       "episodeNumber": "Episódio {number}",
       "specialEpisodeNumber": "Especial {number}",
       "episodeNumberAndMore": "Episódio {number} e mais {count}",
+      "titleAndMore": "{title} e mais {count, number}",
       "episodeNumberLabel": "Número do episódio",
       "ep": "Ep",
       "movie": "Filme",

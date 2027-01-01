@@ -30,6 +30,7 @@ import { Modal } from "@/components/ui/modal"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { logger, useLatestFunction } from "@/lib/helpers/debug"
+import { translateStreamMessage } from "@/lib/helpers/stream-messages"
 import { usePathname, useRouter, useSearchParams } from "@/lib/navigation"
 import { WSEvents } from "@/lib/server/ws-events"
 import { useAtom, useAtomValue } from "jotai"
@@ -221,7 +222,7 @@ function MediastreamPage() {
         if (mediaContainer?.streamType === "transcode") {
             shutdownTranscode()
         }
-        setPlaybackError("Playback error triggered. Please try again or switch stream type.")
+        setPlaybackError(t("streamMessages.retryOrSwitch"))
         changeUrl(null) // reset url
         toast.error(t("mediastream.playbackErrorOccurred"))
     }, [mediaContainer?.streamType])
@@ -231,7 +232,7 @@ function MediastreamPage() {
     useWebsocketMessageListener<string | null>({
         type: WSEvents.MEDIASTREAM_SHUTDOWN_STREAM,
         onMessage: msg => {
-            if (msg) toast.error(msg)
+            if (msg) toast.error(translateStreamMessage(msg))
             log.warning("Shutdown stream event received")
             changeUrl(null)
         },

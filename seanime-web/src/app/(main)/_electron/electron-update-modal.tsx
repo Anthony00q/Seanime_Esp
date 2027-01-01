@@ -10,6 +10,7 @@ import { Modal } from "@/components/ui/modal"
 import { VerticalMenu } from "@/components/ui/vertical-menu"
 import { createTranslator } from "@/locales"
 import { logger } from "@/lib/helpers/debug"
+import { translateServerApiError } from "@/lib/helpers/server-error"
 import { WSEvents } from "@/lib/server/ws-events"
 import { atom } from "jotai"
 import { useAtom } from "jotai/react"
@@ -193,7 +194,11 @@ export function ElectronUpdateModal(props: UpdateModalProps) {
                         },
                         onError: (error) => {
                             logger("ELECTRON").error("Failed to install macOS update", error)
-                            toast.error(t("electron.failedToInstallUpdate", { error: error.message }))
+                            const detail = error.response?.data?.error
+                            const message = typeof detail === "string" && detail
+                                ? translateServerApiError(detail) ?? detail
+                                : error.message
+                            toast.error(t("electron.failedToInstallUpdate", { error: message }))
                             setIsUpdating(false)
                             setIsDownloading(false)
                         },
@@ -235,7 +240,7 @@ export function ElectronUpdateModal(props: UpdateModalProps) {
         }
         catch (e) {
             logger("ELECTRON").error("Failed to install update", e)
-            toast.error(t("electron.failedToInstallUpdate", { error: JSON.stringify(e) }))
+            toast.error(t("electron.failedToInstallUpdate", { error: e instanceof Error ? e.message : String(e) }))
             setIsUpdating(false)
             setIsDownloading(false)
         }

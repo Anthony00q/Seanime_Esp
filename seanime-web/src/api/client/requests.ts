@@ -203,12 +203,11 @@ export function useServerMutation<R = void, V = void>(
                 return
             }
             console.log("Mutation error", error)
-            const errorMsg = _handleSeaError(error.response?.data)
-            if (errorMsg.includes("feature disabled")) {
+            if (getSeaErrorMessage(error.response?.data).includes("feature disabled")) {
                 toast.warning(t("toast.client.featureDisabled"))
                 return
             }
-            toast.error(errorMsg)
+            toast.error(formatSeaError(error.response?.data))
         },
         mutationFn: async (variables) => {
             return buildSeaQuery<R, V>({
@@ -268,10 +267,10 @@ export function useServerQuery<R, V = any>(
                 return
             }
             console.log("Server error", props.error)
-            const errorMsg = _handleSeaError(props.error?.response?.data)
-            if (errorMsg.includes("feature disabled")) {
+            if (getSeaErrorMessage(props.error?.response?.data).includes("feature disabled")) {
                 return
             }
+            const errorMsg = formatSeaError(props.error?.response?.data)
             if (!!errorMsg) {
                 toast.error(errorMsg)
             }
@@ -283,17 +282,16 @@ export function useServerQuery<R, V = any>(
 
 //----------------------------------------------------------------------------------------------------------------------
 
-function _handleSeaError(data: any): string {
+export function formatSeaError(data: unknown): string {
     const t = createTranslator()
-    if (typeof data === "string") return "Server Error: " + data
-
-    const err = data?.error as string
+    const err = getSeaErrorMessage(data)
 
     if (!err) return t("toast.client.unknownError")
 
     // Fallback al inglés más abajo si el string del backend es desconocido.
     const translatedServerError = translateServerApiError(err)
     if (translatedServerError) return t("toast.client.error", { error: translatedServerError })
+    if (typeof data === "string") return t("toast.client.serverError", { error: err })
 
     if (err.includes("Too many requests"))
         return t("toast.client.anilistRateLimit")

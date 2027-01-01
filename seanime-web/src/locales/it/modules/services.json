@@ -66,7 +66,8 @@
         "scoreAvg": "Voto medio: {score}"
     },
     "manga": {
-        "chaptersAddedToDownloadQueue": "Capitoli aggiunti per scaricare la coda"
+        "addingChaptersToDownloadQueue": "Aggiunta dei capitoli alla coda…",
+        "chaptersAddedToDownloadQueue": "Capitoli aggiunti alla coda di download"
     },
     "sync": {
         "localChangesIgnored": "Cambiamenti locali ignorati",
@@ -131,7 +132,6 @@
     "pluginDebug": {
         "copy": "Copia",
         "clear": "Libero",
-        "close": "Chiudi",
         "searchLogs": "Ricerca tronchi...",
         "noLogs": "Nessun registro"
     },

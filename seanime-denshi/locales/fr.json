@@ -8,7 +8,8 @@
     "title": "Une erreur est survenue",
     "uncaughtException": "Exception non gérée",
     "checkLogs": "Consultez les journaux pour plus de détails.",
-    "mpvCoreStartFailed": "Seanime Denshi n’a pas pu démarrer MpvCore"
+    "mpvCoreStartFailed": "Seanime Denshi n’a pas pu démarrer MpvCore",
+    "updateDownloadPending": "La mise à jour se télécharge. Attendez la fin du téléchargement."
   },
   "logging": {
     "restartNow": "Redémarrer maintenant",

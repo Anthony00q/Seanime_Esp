@@ -14,6 +14,10 @@
       "updateProgressFailed": "Falha ao atualizar o progresso no AniList"
     },
     "playlist": {
+      "stopped": "Playlist interrompida",
+      "missingEpisode": "Playlist interrompida: episódio não encontrado",
+      "localPlaybackFailed": "Não foi possível reproduzir o arquivo local",
+      "nakamaPlaybackFailed": "Não foi possível reproduzir o stream do Nakama",
       "created": "Criado",
       "updated": "Atualizado",
       "deleted": "Excluído",
@@ -40,7 +44,10 @@
       "downloadCancelled": "Download cancelado",
       "torrentDeleted": "Torrent excluído",
       "streamCancelled": "Stream cancelado",
-      "genericError": "Debrid: {error}"
+      "genericError": "Debrid: {error}",
+      "downloadHttpError": "Falha no download do Debrid (HTTP {status, number})",
+      "downloadSizeError": "Debrid: esperado {expected}, recebido {received}",
+      "downloadFileError": "Download do Debrid: {step, select, destination {não foi possível criar a pasta de destino} temporary {não foi possível preparar o armazenamento temporário} request {a solicitação falhou} write {não foi possível gravar o arquivo temporário} read {não foi possível ler a resposta} move {não foi possível mover os arquivos baixados} extract {não foi possível extrair o download} other {erro desconhecido}}: {error}"
     },
     "download": {
       "filesDownloaded": "Arquivos baixados",
@@ -166,6 +173,7 @@
       "progressUpdated": "Progresso atualizado"
     },
     "client": {
+      "serverError": "Erro do servidor: {error}",
       "featureDisabled": "Recurso desativado",
       "anilistRateLimit": "Rate limit do AniList atingido",
       "anilistError": "Erro no AniList: {error}",
@@ -185,6 +193,12 @@
       "genericError": "Erro de plugin: {error}"
     },
     "serverErrors": {
+      "invalidVerificationFormat": "Formato de código de verificação inválido",
+      "verificationUnavailable": "Nenhuma verificação pendente",
+      "verificationWrongSession": "Este código pertence a outra sessão",
+      "verificationWrongExtension": "Este código pertence a outra extensão",
+      "updateStageFailed": "Não foi possível preparar a atualização: {error}",
+      "updateArchiveFailed": "Não foi possível processar o arquivo da atualização: {error}",
       "validation": {
         "listEntryNotFound": "Entrada da lista não encontrada",
         "anilistRateLimit": "O AniList retornou um erro, provavelmente pelo limite de requisições",
@@ -215,6 +229,9 @@
         "destinationNotLibrary": "O destino não é um caminho da biblioteca"
       },
       "screenshots": {
+        "decodeFailed": "Não foi possível ler os dados da captura: {error}",
+        "createDirectoryFailed": "Não foi possível criar a pasta de capturas: {error}",
+        "writeFailed": "Não foi possível salvar a captura: {error}",
         "filenameMustNotContainPath": "O nome do arquivo não deve conter um caminho",
         "configureFolderFirst": "Primeiro configure uma pasta para capturas nos ajustes",
         "useConfiguredFolder": "As capturas devem ser salvas na pasta configurada",
